@@ -5,7 +5,7 @@ import tailwindPlugin from "./plugins/tailwind-config.cjs";
 
 const config: Config = {
   title: "Payjoin",
-  tagline: "Scale Bitcoin, save fees, preserve privacy",
+  tagline: "Cheaper to consolidate. Harder to profile.",
   favicon: "img/monad.png",
 
   // Set the production url of your site here
