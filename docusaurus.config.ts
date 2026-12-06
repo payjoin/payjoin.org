@@ -163,7 +163,7 @@ const config: Config = {
           items: [
             {
               label: "Newsletter",
-              href: "https://payjoin.substack.com/",
+              href: "https://buttondown.com/payjoin",
             },
             {
               label: "Discord",
