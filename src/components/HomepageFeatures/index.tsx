@@ -9,10 +9,10 @@ type FeatureItem = {
 
 const FeatureList: FeatureItem[] = [
   {
-    title: "Preserve Privacy",
+    title: "Break the common-input assumption",
     description: (
       <>
-       Payjoin preserves privacy by breaking the most common method used to spy on bitcoin users
+       Chain analysis assumes every input to a transaction belongs to the sender. Payjoin transactions break that assumption
       </>
     ),
     link: "/docs/why-payjoin/privacy"
@@ -30,7 +30,7 @@ const FeatureList: FeatureItem[] = [
     title: "Augment Lightning",
     description: (
       <>
-        Payjoin enables Lightning nodes to fund and open all their channels in one transaction while maintaining privacy
+        Payjoin lets a Lightning node open channels in the same transaction that funds it, saving a transaction and its fee
       </>
     ),
     link: "/docs/why-payjoin/lightning"
