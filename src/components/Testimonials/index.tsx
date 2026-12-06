@@ -48,13 +48,6 @@ export default function Testimonials() {
             name="Adam Back"
             image="/img/avatars/adamback.jpg"
           />
-          <Testimonial
-            text="Using Payjoin when spending is so underrated.
-
-The ability to break common-input-ownership heuristic *and* completely obfuscate amount sent is extremely powerful."
-            name="Seth For Privacy"
-            image="/img/avatars/sethforprivacy.jpg"
-          />
         </div>
       </Marquee>
     </section>
