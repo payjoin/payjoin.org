@@ -43,7 +43,7 @@ export default function HeaderContent() {
         <h1 className="text-6xl">Payjoin</h1>
         <div className="flex flex-col">
           <h2 className="text-2xl">
-            Scale Bitcoin, save fees, and preserve privacy all at once.
+            Cheaper to consolidate. Harder to profile.
           </h2>
         </div>
         <div className="flex gap-4 flex-col sm:flex-row">
