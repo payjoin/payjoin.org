@@ -43,7 +43,7 @@ export default function HeaderContent() {
         <h1 className="text-6xl">Payjoin</h1>
         <div className="flex flex-col">
           <h2 className="text-2xl">
-            Cheaper to consolidate. Harder to profile.
+            Send as you receive. Reveal less.
           </h2>
         </div>
         <div className="flex gap-4 flex-col sm:flex-row">

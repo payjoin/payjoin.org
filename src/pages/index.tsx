@@ -11,7 +11,7 @@ export default function Home(): JSX.Element {
   return (
     <Layout
       title={siteConfig.title}
-      description="Cheaper to consolidate. Harder to profile."
+      description="Send as you receive. Reveal less."
     >
       <main className="text-center bg-secondary">
         <div className="flex flex-col items-center max-sm:gap-20">

@@ -2,7 +2,7 @@
 
 Official website for the Payjoin protocol.
 
-To run locally:
+To run locally, with the Node version given by `engines` in [package.json](package.json):
 
 ```shell
 yarn install
