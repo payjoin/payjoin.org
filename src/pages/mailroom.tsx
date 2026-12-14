@@ -1,4 +1,9 @@
 import Layout from "@theme/Layout";
+// The mailroom list is a build input, never served as a file of its own:
+// wallets ship the list compiled in (rust-payjoin's
+// payjoin::relay::DEFAULT_MAILROOMS, checked against this file weekly) and
+// must not fetch it at run time.
+import mailroomList from "@site/src/data/mailrooms.json";
 
 export default function Mailroom(): JSX.Element {
   return (
@@ -394,21 +399,15 @@ export default function Mailroom(): JSX.Element {
             own fixed subset is fingerprinted by that subset.
           </p>
           <div className="mr-ops-list">
-            <div className="mr-ops-card">
-              <span className="mr-ops-name">BOB Space</span>
-              <span className="mr-ops-meta">Thailand</span>
-              <a href="https://pj.bobspacebkk.com">pj.bobspacebkk.com</a>
-            </div>
-            <div className="mr-ops-card">
-              <span className="mr-ops-name">Plan ₿ Foundation</span>
-              <span className="mr-ops-meta">Switzerland</span>
-              <a href="https://pj.pow.plan-b.foundation">pj.pow.plan-b.foundation</a>
-            </div>
-            <div className="mr-ops-card">
-              <span className="mr-ops-name">Vinteum</span>
-              <span className="mr-ops-meta">Brazil</span>
-              <a href="https://payjoin.lab.vinteum.org">payjoin.lab.vinteum.org</a>
-            </div>
+            {mailroomList.mailrooms.map((m) => (
+              <div className="mr-ops-card" key={m.url}>
+                <span className="mr-ops-name">{m.operator}</span>
+                {m.location && (
+                  <span className="mr-ops-meta">{m.location}</span>
+                )}
+                <a href={m.url}>{new URL(m.url).host}</a>
+              </div>
+            ))}
           </div>
           <p className="mr-ops-note">
             Each mailroom serves both roles from the one URL. Its OHTTP key

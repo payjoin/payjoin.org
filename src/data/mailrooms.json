@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "mailrooms": [
+    {
+      "url": "https://pj.bobspacebkk.com",
+      "operator": "BOB Space",
+      "location": "Thailand"
+    },
+    {
+      "url": "https://pj.pow.plan-b.foundation",
+      "operator": "Plan ₿ Foundation",
+      "location": "Switzerland"
+    },
+    {
+      "url": "https://payjoin.lab.vinteum.org",
+      "operator": "Vinteum",
+      "location": "Brazil"
+    }
+  ]
+}
