@@ -117,3 +117,13 @@ test("the demo's colours do not depend on the theme the site sets by script", ()
   assert.ok(tokens.length > 10);
   for (const token of tokens) assert.doesNotMatch(token, /--ifm-color|--ifm-background/, token);
 });
+
+test("the hero's first action is a fragment link to the demo that works without JavaScript", () => {
+  const hero = read("src/components/HeaderContent/index.tsx");
+  const link = hero.match(/<a\s+href={`#\${DEMO_ID}`}[^>]*>\s*Try a Payjoin\s*<\/a>/);
+  assert.ok(link, "Try a Payjoin is not a fragment link to the demo");
+  assert.match(link[0], /bg-primary/);
+  assert.match(hero, /<Button variant="secondary">Learn More<\/Button>/);
+  assert.ok(hero.indexOf("Try a Payjoin") < hero.indexOf("Learn More"));
+  assert.match(read("src/components/SiteDemo/index.tsx"), /id={DEMO_ID}/);
+});

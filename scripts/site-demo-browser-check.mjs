@@ -271,13 +271,13 @@ async function press(page, key) {
 
 const report = { build: buildDir, widths: {}, screenshots: [] };
 
-/** A picture of the whole demo section, however tall it is. */
-async function shoot(page, name) {
-  await evaluate(page, `${SECTION}.scrollIntoView({ block: "start", behavior: "instant" })`);
+/** A picture of the whole demo section, or another element, however tall it is. */
+async function shoot(page, name, element = SECTION) {
+  await evaluate(page, `${element}.scrollIntoView({ block: "start", behavior: "instant" })`);
   await sleep(100);
   const clip = await evaluate(
     page,
-    `(() => { const box = ${SECTION}.getBoundingClientRect();
+    `(() => { const box = ${element}.getBoundingClientRect();
       return { x: 0, y: box.top + scrollY, width: innerWidth, height: box.height, scale: 1 }; })()`,
   );
   const image = await page.cdp("Page.captureScreenshot", { format: "png", clip, captureBeyondViewport: true });
@@ -470,6 +470,41 @@ async function checkReducedMotion() {
   await page.cdp("Page.close");
 }
 
+/** The hero's button takes the reader to the demo, loads it, and starts it over. */
+async function checkHeroLink() {
+  const page = await openPage(1280);
+  await load(page);
+  const link = `[...document.querySelectorAll("a")].find((a) => a.textContent.trim() === "Try a Payjoin")`;
+  assert.equal(await evaluate(page, `${link}.getAttribute("href")`), "#try-a-payjoin");
+  assert.deepEqual(page.requests.filter((request) => /site-demo/.test(request.url)), []);
+  await shoot(page, "hero", `${link}.closest("div").parentElement.parentElement`);
+  await click(page, await centre(page, link));
+  await waitFor(page, LOUPE, "the live demo after the hero link");
+  await waitFor(page, `${SECTION}.getBoundingClientRect().top < 120`, "the scroll to the demo");
+  const arrived = await evaluate(
+    page,
+    `({ hash: location.hash, focus: document.activeElement.id, top: Math.round(${SECTION}.getBoundingClientRect().top) })`,
+  );
+  assert.deepEqual({ hash: arrived.hash, focus: arrived.focus }, { hash: "#try-a-payjoin", focus: "site-demo-title" });
+  assert.ok(arrived.top >= 0, "the demo's heading is under the navbar");
+  // Used again after the demo has moved on, the link puts it back on its first scene.
+  await evaluate(page, `${ITEM}.click()`);
+  await sleep(900);
+  assert.equal((await read(page)).amounts.length, 5);
+  await evaluate(page, `${link}.click()`);
+  await sleep(900);
+  assert.equal((await read(page)).amounts.length, 4, "the hero link did not start the demo over");
+  noErrors(page, "the hero link run");
+  await page.cdp("Page.close");
+
+  // Arriving with the fragment already in the address does the same.
+  const direct = await openPage(1280);
+  await load(direct, "/#try-a-payjoin");
+  await waitFor(direct, LOUPE, "the live demo on a fragment URL");
+  assert.equal(await evaluate(direct, `document.activeElement.id`), "site-demo-title");
+  await direct.cdp("Page.close");
+}
+
 /** What the visitor does to the still scene while the demo's code is loading is not lost. */
 async function checkSlowLoad() {
   for (const pressed of [true, false]) {
@@ -540,6 +575,7 @@ try {
   if (!initialOnly) {
     await checkTouch();
     await checkReducedMotion();
+    await checkHeroLink();
     await checkSlowLoad();
     for (const width of widths) await checkWithoutScript(width);
   }

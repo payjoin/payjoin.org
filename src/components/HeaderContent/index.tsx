@@ -1,5 +1,20 @@
+import type { MouseEvent } from "react";
 import Marquee from "react-fast-marquee";
+import { DEMO_ID, OPEN_DEMO_EVENT } from "../SiteDemo";
 import styles from "./styles.module.css";
+
+// The link is a plain fragment, so without JavaScript the browser jumps to the demo. With it,
+// the demo is also told to load and start from its first scene.
+function openDemo(event: MouseEvent<HTMLAnchorElement>) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const section = document.getElementById(DEMO_ID);
+  if (!section) return;
+  event.preventDefault();
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  section.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  if (window.location.hash !== `#${DEMO_ID}`) window.history.pushState(null, "", `#${DEMO_ID}`);
+  window.dispatchEvent(new Event(OPEN_DEMO_EVENT));
+}
 
 // Button component remains unchanged
 export function Button({ children, variant }) {
@@ -50,11 +65,15 @@ export default function HeaderContent() {
           </p>
         </div>
         <div className="flex gap-4 flex-col sm:flex-row mt-8">
-          <a href="./docs/how-payjoin-saves">
-            <Button variant="primary">Learn More</Button>
+          <a
+            href={`#${DEMO_ID}`}
+            onClick={openDemo}
+            className="inline-flex items-center justify-center box-border text-xl text-white hover:text-white px-12 py-4 rounded-lg transition-all w-80 bg-primary hover:bg-pink-500 no-underline hover:no-underline"
+          >
+            Try a Payjoin
           </a>
-          <a target="_blank" href="https://payjoindevkit.org/">
-            <Button variant="secondary">Developer Kit</Button>
+          <a href="./docs/how-payjoin-saves">
+            <Button variant="secondary">Learn More</Button>
           </a>
         </div>
       </div>
