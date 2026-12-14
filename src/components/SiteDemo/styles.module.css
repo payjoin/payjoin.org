@@ -23,14 +23,15 @@
   --pjd-rim-dark: #8d7580;
   --pjd-rim-text: theme("colors.secondary.DEFAULT");
   --pjd-handle: #2a1520;
-  --pjd-loupe: 11rem;
+  /* Smaller on the narrowest phones, so the glass covers less than half the transaction. */
+  --pjd-loupe: clamp(9rem, 46vw, 11rem);
   --pjd-loupe-rest: 0.42;
   --pjd-loupe-zoom: 1.1;
   --pjd-land: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   width: 100%;
   padding: 3rem 1rem;
-  /* The loupe may be carried past the edge of a phone's screen. */
+  /* The drawing under the glass is enlarged, and may reach past the edge of a phone's screen. */
   overflow-x: clip;
   background: var(--pjd-bg);
   color: var(--pjd-text);
@@ -266,11 +267,14 @@
 
 .side {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 1rem;
-  min-height: 7.25rem;
+  gap: 1.25rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--pjd-line);
+}
+
+/* Room for the item and "Start over" under it, so the loupe's stand below does not move. */
+.tray {
+  min-height: 8.5rem;
 }
 
 .tray .head,
@@ -329,10 +333,17 @@
   text-decoration: underline;
 }
 
-/* The loupe's resting place: a socket its own size, under its name. */
+/* The loupe's resting place: a socket its own size, under its name. On a phone, below the
+   wallet, with the hint beside the socket. */
 .stand {
-  width: 7.5rem;
-  text-align: center;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 1rem;
+  align-items: center;
+}
+
+.stand .head {
+  grid-column: 1 / -1;
 }
 
 .socket {
@@ -352,9 +363,10 @@
 }
 
 .hint {
-  margin: 0.35rem 0 0;
+  max-width: 16rem;
+  margin: 0;
   color: var(--pjd-muted);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.3;
 }
 
@@ -505,14 +517,8 @@
     border-top: 0;
   }
 
-  /* Room for the item and "Start over" under it, so the loupe's stand below does not move. */
-  .tray {
-    min-height: 8.5rem;
-  }
-
   .stand {
-    width: auto;
-    text-align: left;
+    display: block;
   }
 
   .socket {
@@ -520,7 +526,8 @@
   }
 
   .hint {
-    font-size: 0.8125rem;
+    max-width: none;
+    margin-top: 0.35rem;
   }
 
   .tx {

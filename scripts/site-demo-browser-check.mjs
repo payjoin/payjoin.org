@@ -19,7 +19,7 @@ const buildDir = resolve(process.env.SITE_DEMO_BUILD_DIR || join(root, "build"))
 const shotDir = resolve(process.env.SITE_DEMO_SCREENSHOT_DIR || join(buildDir, "site-demo-check"));
 const initialOnly = process.env.SITE_DEMO_INITIAL_ONLY === "1";
 const origin = "http://payjoin.test";
-const widths = [375, 1280];
+const widths = [320, 375, 390, 430, 1280];
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
 assert.ok(existsSync(join(buildDir, "index.html")), `${buildDir} has no index.html; run npm run build`);
@@ -296,6 +296,39 @@ async function bringDemoIntoView(page) {
   await sleep(300);
 }
 
+/**
+ * Out of its socket, the whole loupe, rim to handle, is inside the section's content box. The
+ * handle reaches 0.59 of the loupe's width right of its centre.
+ */
+async function assertLoupeInside(page, what) {
+  const { loupe, content } = await evaluate(
+    page,
+    `(() => { const section = ${SECTION}; const style = getComputedStyle(section);
+      const box = section.getBoundingClientRect(); const glass = ${LOUPE}.getBoundingClientRect();
+      return {
+        loupe: { left: glass.left, right: glass.left + glass.width * 1.09, width: glass.width },
+        content: { left: box.left + parseFloat(style.paddingLeft), right: box.right - parseFloat(style.paddingRight) },
+      }; })()`,
+  );
+  const fits = loupe.left >= content.left - 0.5 && loupe.right <= content.right + 0.5;
+  assert.ok(fits, `${what}: the loupe leaves the content box at ${page.width}px: ${JSON.stringify({ loupe, content })}`);
+}
+
+/** At rest, the loupe's socket keeps clear of the wallet's coin and its hint takes two lines at most. */
+async function assertRestingRoom(page) {
+  const room = await evaluate(
+    page,
+    `(() => { const item = ${ITEM}.getBoundingClientRect();
+      const socket = ${SECTION}.querySelector("[data-socket]").getBoundingClientRect();
+      const hint = ${SECTION}.querySelector("[data-socket] + p");
+      const gap = Math.max(socket.left - item.right, item.left - socket.right, socket.top - item.bottom, item.top - socket.bottom);
+      return { gap, lines: Math.round(hint.getBoundingClientRect().height / parseFloat(getComputedStyle(hint).lineHeight)) }; })()`,
+  );
+  assert.ok(room.gap >= 16, `the socket is ${room.gap}px from the wallet at ${page.width}px`);
+  assert.ok(room.lines <= 2, `the loupe's hint takes ${room.lines} lines at ${page.width}px`);
+  return room;
+}
+
 const noErrors = (page, what) =>
   assert.deepEqual(page.errors, [], `${what} at ${page.width}px logged errors`);
 
@@ -334,11 +367,13 @@ async function checkWidth(width) {
   assert.equal(now.loupeOut, "true");
   assert.equal(now.chainBrackets, 1);
   await shoot(page, "1-loupe");
+  await assertLoupeInside(page, "placed by Enter");
   const before = await centre(page, LOUPE);
   await press(page, "ArrowRight");
   await press(page, "ArrowDown");
   const after = await centre(page, LOUPE);
   assert.ok(after.x > before.x && after.y > before.y, "arrow keys did not move the loupe");
+  await assertLoupeInside(page, "moved by arrow keys");
   await press(page, "Escape");
   assert.equal((await read(page)).loupeOut, "false");
 
@@ -353,6 +388,7 @@ async function checkWidth(width) {
   assert.equal(now.brackets, 2, "the bracket did not split");
   assert.match(now.reading, /that amount is not in the transaction\.$/);
   heights.push(now.height);
+  result.restingRoom = await assertRestingRoom(page);
   await shoot(page, "2");
 
   // The loupe by mouse: carried over the transaction, set down there, then carried off it.
@@ -365,6 +401,7 @@ async function checkWidth(width) {
   );
   await drag(page, rest, inputs, { release: false });
   await shoot(page, "2-loupe-held");
+  await assertLoupeInside(page, "held over the join");
   await mouse(page, "mouseReleased", inputs);
   await sleep(500);
   now = await read(page);
@@ -372,6 +409,7 @@ async function checkWidth(width) {
   assert.deepEqual(now.chainAmounts, now.amounts, "the loupe shows different amounts");
   assert.equal(now.chainBrackets, 1, "through the loupe the brackets are not one");
   await shoot(page, "2-loupe");
+  await assertLoupeInside(page, "set down on the join");
   const visible = await evaluate(
     page,
     `(() => { const chain = ${SECTION}.querySelector('[data-layer="chain"]');
@@ -399,6 +437,7 @@ async function checkWidth(width) {
   await click(page, await centre(page, LOUPE));
   assert.equal((await read(page)).loupeOut, "true", "a click did not place the loupe");
   await shoot(page, "3-loupe");
+  await assertLoupeInside(page, "placed by a click");
   await click(page, await centre(page, LOUPE));
 
   assert.deepEqual(heights, [heights[0], heights[0], heights[0]], `the section's height changes between scenes: ${heights}`);
@@ -443,6 +482,23 @@ async function checkTouch() {
   await touch(page, "touchEnd", finger);
   await sleep(500);
   assert.equal((await read(page)).loupeOut, "true");
+  // Carried by a finger near the screen's left edge, it is drawn inside the content box over
+  // the inputs, and set down there it stays where it was drawn.
+  const placed = await centre(page, LOUPE);
+  const edge = { x: 24, y: finger.y };
+  await touch(page, "touchStart", { x: placed.x + 30, y: placed.y + 30 });
+  for (let step = 1; step <= 6; step++) {
+    await touch(page, "touchMove", {
+      x: placed.x + 30 + ((edge.x - placed.x - 30) * step) / 6,
+      y: placed.y + 30 + ((edge.y - placed.y - 30) * step) / 6,
+    });
+  }
+  await sleep(200);
+  await assertLoupeInside(page, "carried to the left edge by touch");
+  await touch(page, "touchEnd", edge);
+  await sleep(500);
+  assert.equal((await read(page)).loupeOut, "true", "set down where it was drawn, the loupe went back");
+  await assertLoupeInside(page, "set down at the left edge by touch");
   noErrors(page, "the touch run");
   await page.cdp("Page.close");
 }
