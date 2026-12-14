@@ -16,6 +16,7 @@
     "typecheck": "tsc",
     "test:site-demo": "node --test --experimental-loader ./scripts/site-demo-test-loader.mjs scripts/test-site-demo.mjs",
     "check:site-demo-browser": "node scripts/site-demo-browser-check.mjs",
+    "check:site-demo-budget": "node scripts/check-site-demo-budget.mjs",
     "check:site-demo-fixture": "cargo run --manifest-path scripts/site-demo-fixture/Cargo.toml --locked -- --check src/components/SiteDemo/fixture.json --states src/components/SiteDemo/states.json"
   },
   "dependencies": {
