@@ -41,12 +41,15 @@ export default function HeaderContent() {
           className="w-24 text-primary"
         />
         <h1 className="text-6xl">Payjoin</h1>
-        <div className="flex flex-col">
-          <h2 className="text-2xl">
+        <div className="flex flex-col items-center text-center">
+          <h2 className="text-2xl mb-2">
             Send as you receive. Reveal less.
           </h2>
+          <p className="text-xl max-w-2xl px-4 mb-0">
+            A payjoin is a bitcoin transaction the sender and receiver build together, so the receiver can add their own coins and payees.
+          </p>
         </div>
-        <div className="flex gap-4 flex-col sm:flex-row">
+        <div className="flex gap-4 flex-col sm:flex-row mt-8">
           <a href="./docs/how-payjoin-saves">
             <Button variant="primary">Learn More</Button>
           </a>
