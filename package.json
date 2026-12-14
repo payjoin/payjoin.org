@@ -13,7 +13,8 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "check:site-demo-fixture": "cargo run --manifest-path scripts/site-demo-fixture/Cargo.toml --locked -- --check src/components/SiteDemo/fixture.json --states src/components/SiteDemo/states.json"
   },
   "dependencies": {
     "@docusaurus/core": "^3.9.2",

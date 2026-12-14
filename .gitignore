@@ -2,6 +2,7 @@
 node_modules
 .docusaurus
 /build
+/scripts/site-demo-fixture/target
 /.svelte-kit
 /package
 .env

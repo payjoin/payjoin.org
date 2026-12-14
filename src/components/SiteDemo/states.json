@@ -1,0 +1,91 @@
+{
+  "$comment": "Generated from fixture.json's signed transactions. Do not edit. cargo run --manifest-path scripts/site-demo-fixture/Cargo.toml --locked -- --write src/components/SiteDemo/fixture.json --states src/components/SiteDemo/states.json",
+  "amountSat": 100000,
+  "payeeAmountSat": 240000,
+  "states": [
+    {
+      "txid": "35aa227d36b32396a5be07240c954e6a49a49d1c5930e8b6cc1797ed9e48b49a",
+      "feeSat": 417,
+      "inputs": [
+        {
+          "valueSat": 80000,
+          "party": "sender"
+        },
+        {
+          "valueSat": 200000,
+          "party": "sender"
+        }
+      ],
+      "outputs": [
+        {
+          "valueSat": 100000,
+          "party": "receiver"
+        },
+        {
+          "valueSat": 179583,
+          "party": "sender"
+        }
+      ]
+    },
+    {
+      "txid": "9063abfebf3f28e8474eed13d66bd25e97793461bf9515d0a75836c2bcd984d1",
+      "feeSat": 485,
+      "inputs": [
+        {
+          "valueSat": 80000,
+          "party": "sender"
+        },
+        {
+          "valueSat": 200000,
+          "party": "sender"
+        },
+        {
+          "valueSat": 350000,
+          "party": "receiver"
+        }
+      ],
+      "outputs": [
+        {
+          "valueSat": 450000,
+          "party": "receiver"
+        },
+        {
+          "valueSat": 179515,
+          "party": "sender"
+        }
+      ]
+    },
+    {
+      "txid": "7b94493b4d984b60901fbd38e99ccbd052888475727b8aa714d2239c47b678f7",
+      "feeSat": 516,
+      "inputs": [
+        {
+          "valueSat": 80000,
+          "party": "sender"
+        },
+        {
+          "valueSat": 200000,
+          "party": "sender"
+        },
+        {
+          "valueSat": 350000,
+          "party": "receiver"
+        }
+      ],
+      "outputs": [
+        {
+          "valueSat": 209969,
+          "party": "receiver"
+        },
+        {
+          "valueSat": 179515,
+          "party": "sender"
+        },
+        {
+          "valueSat": 240000,
+          "party": "payee"
+        }
+      ]
+    }
+  ]
+}

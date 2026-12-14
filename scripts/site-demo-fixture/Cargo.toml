@@ -1,0 +1,11 @@
+[package]
+name = "site-demo-fixture"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+bitcoin = { version = "0.32.9", features = ["base64", "rand-std", "serde"] }
+payjoin = { git = "https://github.com/payjoin/rust-payjoin.git", rev = "ad90f02568346ea9a2bb36e74225650e69f56f58", default-features = false, features = ["v1"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
