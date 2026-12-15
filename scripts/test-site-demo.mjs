@@ -81,13 +81,26 @@ test("the chain's view keeps the amounts and drops the owners", () => {
   for (const scene of scenes) {
     const named = renderToStaticMarkup(React.createElement(Drawing, { scene, view: "named" }));
     const chain = renderToStaticMarkup(React.createElement(Drawing, { scene, view: "chain" }));
-    const amounts = (markup) => markup.match(/<b>[^<]+<\/b>/g);
+    const amounts = (markup) => markup.match(/<b>.*?<\/b>/g);
+    assert.equal(amounts(named).length, scene.inputs.length + scene.outputs.length);
     assert.deepEqual(amounts(chain), amounts(named));
     assert.doesNotMatch(chain, /class="[^"]*\b(sender|you|payee)\b/);
     // One bracket around every input, whoever owns them.
     assert.equal(count(chain, /class="group/g), 1);
     assert.equal(count(named, /class="group/g), new Set(scene.inputs.map((coin) => coin.owner)).size);
   }
+});
+
+test("amounts are written as BIP 177 base units and spoken as sats", () => {
+  const markup = renderToStaticMarkup(React.createElement(StaticScenes, { scenes }));
+  const pairs = [
+    ...markup.matchAll(/<span aria-hidden="true">₿(\d+(?:,\d{3})*)<\/span><span class="unseen">(\d+(?:,\d{3})*) sats<\/span>/g),
+  ];
+  assert.ok(pairs.length > 20);
+  for (const [, shown, said] of pairs) assert.equal(said, shown);
+  // A screen reader never meets the symbol, and nothing on screen says "sat".
+  assert.equal(count(markup, /₿/g), pairs.length);
+  assert.doesNotMatch(markup.replace(/<span class="unseen">[^<]*<\/span>/g, ""), /\bsats?\b/);
 });
 
 test("without JavaScript every scene is drawn both ways, with nothing to operate", () => {

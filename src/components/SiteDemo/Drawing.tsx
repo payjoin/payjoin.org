@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import type { ReactNode, Ref } from "react";
 
-import { CAVEAT, sats, type Coin, type Owner, type Run, type Scene } from "./story";
+import { AMOUNT, CAVEAT, sats, spoken, type Coin, type Owner, type Run, type Scene } from "./story";
 import styles from "./styles.module.css";
 
 /** `named` is what happened. `chain` is what the chain records: amounts without names or owners. */
@@ -13,6 +13,27 @@ const ownerClass: Record<Owner, string> = {
   payee: styles.payee,
 };
 
+/**
+ * Text with its amounts shown as written and given their spoken form, which is the one assistive
+ * technology gets.
+ */
+export function Spoken({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(AMOUNT).map((part, index) =>
+        index % 2 === 0 ? (
+          part
+        ) : (
+          <span key={index}>
+            <span aria-hidden="true">{part}</span>
+            <span className={styles.unseen}>{spoken(part)}</span>
+          </span>
+        ),
+      )}
+    </>
+  );
+}
+
 function Box({ coin, view, sat }: { coin: Coin; view: View; sat: number }) {
   return (
     <div
@@ -23,7 +44,9 @@ function Box({ coin, view, sat }: { coin: Coin; view: View; sat: number }) {
       )}
       data-coin={coin.id}
     >
-      <b>{sats(sat)}</b>
+      <b>
+        <Spoken text={sats(sat)} />
+      </b>
       <span className={styles.who}>{coin.label}</span>
     </div>
   );
@@ -100,7 +123,9 @@ export function Drawing({ scene, view, amounts, className, hidden, layer }: Draw
             {scene.outputSlot}
           </div>
         )}
-        <p className={styles.under}>Fee {sats(sat("fee", scene.feeSat))}</p>
+        <p className={styles.under}>
+          <Spoken text={`Fee ${sats(sat("fee", scene.feeSat))}`} />
+        </p>
       </div>
     </div>
   );
@@ -111,10 +136,10 @@ export function Reading({ runs }: { runs: Run[] }) {
     <>
       {runs.map((run, index) =>
         typeof run === "string" ? (
-          run
+          <Spoken key={index} text={run} />
         ) : (
           <span key={index} className={clsx(styles.amount, !run.inTransaction && styles.gone)}>
-            {run.amount}
+            <Spoken text={run.amount} />
           </span>
         )
       )}
@@ -154,7 +179,7 @@ function Reserved({
 function Claim({ scene }: { scene: Scene }) {
   return (
     <>
-      {scene.said}
+      <Spoken text={scene.said} />
       {scene.todo && (
         <>
           {" "}
@@ -269,13 +294,15 @@ export function LoupeArt() {
 
 /** The button for something in the visitor's wallet that can go into the transaction. */
 export function offerLabel(offer: Coin) {
-  return `${offer.label}, ${sats(offer.sat)}. Add it to the transaction.`;
+  return `${offer.label}, ${spoken(sats(offer.sat))}. Add it to the transaction.`;
 }
 
 export function OfferFace({ offer }: { offer: Coin }) {
   return (
     <>
-      <b>{sats(offer.sat)}</b>
+      <b>
+        <Spoken text={sats(offer.sat)} />
+      </b>
       <span className={styles.who}>{offer.label}</span>
     </>
   );
@@ -295,7 +322,7 @@ export function StaticScenes({ scenes }: { scenes: Scene[] }) {
         return (
           <div key={scene.step}>
             <h3>
-              {scene.step}. {scene.title}
+              {scene.step}. <Spoken text={scene.title} />
             </h3>
             <div className={styles.pair}>
               <figure>
