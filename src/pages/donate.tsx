@@ -7,7 +7,7 @@ export default function Donate(): JSX.Element {
         <div className="col col--8 col--offset-2">
           <h1>Donate</h1>
           <p>
-            Payjoin Foundation is a 501(c)(3) nonprofit preserving privacy
+            Payjoin Foundation is a 501c3 nonprofit preserving privacy
             in peer-to-peer digital transactions.
           </p>
 
