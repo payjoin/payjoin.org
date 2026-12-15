@@ -21,3 +21,16 @@
   align-items: center;
   justify-content: center;
 }
+
+/*
+ * Docusaurus applies the dark theme by setting data-theme from an inline script. Without
+ * JavaScript the attribute is missing and Infima falls back to its light colours, which are
+ * unreadable on this page's dark background, so give the page the dark theme's text and link
+ * colours in that case.
+ */
+:global(html:not([data-theme])) .home {
+  color: #e3e3e3;
+  --ifm-link-color: #f75394;
+  --ifm-link-hover-color: #f75394;
+  --ifm-blockquote-color: #ebedf0;
+}

@@ -5,6 +5,7 @@ import HeaderContent from "../components/HeaderContent";
 import SiteDemo from "../components/SiteDemo";
 import Testimonials from "../components/Testimonials";
 import { LearnMore } from "../components/LearnMore";
+import styles from "./index.module.css";
 
 export default function Home(): JSX.Element {
   const { siteConfig } = useDocusaurusContext();
@@ -13,7 +14,7 @@ export default function Home(): JSX.Element {
       title={siteConfig.title}
       description="Send as you receive. Reveal less."
     >
-      <main className="text-center bg-secondary">
+      <main className={`text-center bg-secondary ${styles.home}`}>
         <div className="flex flex-col items-center max-sm:gap-20">
           <HeaderContent />
           <WhyPayjoin />
