@@ -1,5 +1,11 @@
 .logoImg {
-  height: 8vh;
+  height: 3rem;
+}
+
+@media (max-width: 640px) {
+  .logoImg {
+    height: 2.25rem;
+  }
 }
 
 .logoText {

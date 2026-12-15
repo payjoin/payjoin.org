@@ -1,5 +1,3 @@
-import Marquee from "react-fast-marquee";
-
 /*
  * Avatar source URLs (for future updates):
  * - odell: https://avatars.githubusercontent.com/u/50266466
@@ -10,7 +8,7 @@ import Marquee from "react-fast-marquee";
  */
 
 const Testimonial = ({ text, name, image }) => (
-  <div className="flex flex-col items-start justify-between gap-4 mx-4 w-96 bg-tertiary rounded-lg p-6 shadow-lg">
+  <div className="flex flex-col items-start justify-between gap-4 bg-tertiary rounded-lg p-6 shadow-lg">
     <blockquote className="border-l-secondary text-left italic text-sm">{text}</blockquote>
     <div className="flex items-center">
       <img src={image} alt={name} className="w-8 h-8 rounded-full mr-4" />
@@ -23,11 +21,7 @@ export default function Testimonials() {
   return (
     <section className="flex flex-col items-center justify-center gap-12 py-20 w-full">
       <h2 className="text-4xl">What people are saying</h2>
-      <Marquee
-        gradient={true}
-        gradientColor="#46192b"
-      >
-        <div className="flex items-stretch">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 max-w-6xl w-full box-border px-4">
           <Testimonial
             text="Payjoin usage improves the privacy of all bitcoiners by breaking the common input ownership heuristic - you can no longer assume all inputs belong to the sender."
             name="ODELL"
@@ -48,8 +42,7 @@ export default function Testimonials() {
             name="Adam Back"
             image="/img/avatars/adamback.jpg"
           />
-        </div>
-      </Marquee>
+      </div>
     </section>
   );
 }
