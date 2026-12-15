@@ -24,3 +24,18 @@
   border-radius: 0.25rem;
   white-space: nowrap;
 }
+
+/* am-i.exposed's wordmark is styled text on its own site, so it is set here the same way. */
+.wordmark {
+  @apply text-white text-3xl font-semibold;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.wordmark:hover {
+  @apply text-white;
+}
+
+.exposed {
+  color: #f7931a;
+}

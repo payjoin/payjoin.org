@@ -88,6 +88,9 @@ export default function HeaderContent() {
         />
         <WalletLogo href="https://cakewallet.com" src="/img/cakewallet.svg" alt="Cake Wallet logo" />
         <WalletLogo href="https://wallet.bullbitcoin.com" src="/img/bullbitcoin.png" alt="BULL wallet logo" />
+        <a href="https://am-i.exposed" className={`${styles.wordmark} no-underline hover:no-underline`}>
+          am-i.<span className={styles.exposed}>exposed</span>
+        </a>
         <WalletLogo href="https://sparrowwallet.com" src="/img/sparrow.png" alt="sparrow logo" text="Sparrow Wallet" />
       </div>
     </div>
