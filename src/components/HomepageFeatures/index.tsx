@@ -51,7 +51,7 @@ function Feature({ title, description, link }: FeatureItem) {
 
 export default function WhyPayjoin(): JSX.Element {
   return (
-    <div id="whypayjoin" className="min-h-screen bg-tertiary w-full">
+    <div id="whypayjoin" className="bg-tertiary w-full">
       <section className="my-20 flex flex-col items-center gap-24">
         <h2 className="text-6xl">Why Payjoin?</h2>
         <div>

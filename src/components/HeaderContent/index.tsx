@@ -48,7 +48,7 @@ const WalletLogo = ({ href, src, alt, text }) => (
 
 export default function HeaderContent() {
   return (
-    <div className="min-h-screen flex items-center justify-center flex-col gap-24 max-sm:m-20 overflow-hidden w-screen">
+    <div className="sm:py-20 flex items-center justify-center flex-col gap-24 max-sm:m-20 overflow-hidden w-screen">
       <div className="flex flex-col gap-4 justify-center items-center">
         <img
           src="/svg/monad.svg"
