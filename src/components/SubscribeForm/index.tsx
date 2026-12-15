@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+const ENDPOINT = "https://buttondown.com/api/emails/embed-subscribe/payjoin";
+
 export function SubscribeForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [email, setEmail] = useState("");
@@ -9,10 +11,7 @@ export function SubscribeForm() {
     setStatus("loading");
     try {
       const body = new URLSearchParams({ email, embed: "1" });
-      const res = await fetch(
-        "https://buttondown.com/api/emails/embed-subscribe/payjoin",
-        { method: "POST", body },
-      );
+      const res = await fetch(ENDPOINT, { method: "POST", body });
       setStatus(res.ok ? "success" : "error");
     } catch {
       setStatus("error");
@@ -24,12 +23,17 @@ export function SubscribeForm() {
   }
 
   return (
+    // Without JavaScript the browser posts this form to Buttondown and shows its confirmation page.
     <form
+      action={ENDPOINT}
+      method="post"
       onSubmit={handleSubmit}
       className="flex flex-col sm:flex-row gap-4 max-w-xl w-full mx-auto"
     >
+      <input type="hidden" name="embed" value="1" />
       <input
         type="email"
+        name="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="you@email.com"
