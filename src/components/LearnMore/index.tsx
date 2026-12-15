@@ -2,7 +2,7 @@ import { SubscribeForm } from "../SubscribeForm";
 
 export function LearnMore() {
   return (
-    <div className="min-h-screen w-full flex justify-center">
+    <div className="w-full flex justify-center">
     <section className="flex flex-col gap-24 my-20 w-4/5">
       <div>
         <h1 className="text-6xl max-md:text-5xl">Stay in the Loop</h1>

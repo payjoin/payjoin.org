@@ -1,5 +1,4 @@
 import type { MouseEvent } from "react";
-import Marquee from "react-fast-marquee";
 import { DEMO_ID, OPEN_DEMO_EVENT } from "../SiteDemo";
 import styles from "./styles.module.css";
 
@@ -40,7 +39,7 @@ export function Button({ children, variant }) {
  * 4. Wide horizontal logos (aspect ratio > 2:1) don't need text
  */
 const WalletLogo = ({ href, src, alt, text }) => (
-  <a href={href} className="flex items-center gap-3 mx-10 no-underline hover:no-underline">
+  <a href={href} className="flex items-center gap-3 no-underline hover:no-underline">
     <img className={styles.logoImg} src={src} alt={alt} />
     {text && <span className={styles.logoText}>{text}</span>}
   </a>
@@ -48,7 +47,7 @@ const WalletLogo = ({ href, src, alt, text }) => (
 
 export default function HeaderContent() {
   return (
-    <div className="min-h-screen flex items-center justify-center flex-col gap-24 max-sm:m-20 overflow-hidden w-screen">
+    <div className="sm:py-20 flex items-center justify-center flex-col gap-24 max-sm:m-20 overflow-hidden w-screen">
       <div className="flex flex-col gap-4 justify-center items-center">
         <img
           src="/svg/monad.svg"
@@ -77,11 +76,7 @@ export default function HeaderContent() {
           </a>
         </div>
       </div>
-      <Marquee
-        className="bg-tertiary w-32 h-[24vh]"
-        gradient={true}
-        gradientColor="#46192b"
-      >
+      <div className="bg-tertiary w-full box-border flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-16 gap-y-8 px-8 py-12">
         <WalletLogo href="https://bitmask.app" src="/img/bitmask.svg" alt="bitmasklogo" />
         <WalletLogo href="https://bluewallet.io" src="/img/bluewallet.svg" alt="bluewallet logo" />
         <WalletLogo href="https://btcpayserver.org" src="/img/btcpay.svg" alt="btcpayserver logo" />
@@ -90,7 +85,7 @@ export default function HeaderContent() {
         <WalletLogo href="https://github.com/JoinMarket-Org/joinmarket-clientserver" src="/img/joinmarket.png" alt="joinmarket logo" />
         <WalletLogo href="https://sparrowwallet.com" src="/img/sparrow.png" alt="sparrow logo" text="Sparrow Wallet" />
         <WalletLogo href="https://wasabiwallet.io" src="/img/wasabi.svg" alt="wasabi logo" />
-      </Marquee>
+      </div>
     </div>
   );
 }
