@@ -12,6 +12,58 @@
  * Light mode is disabled (dark mode forced in docusaurus.config.ts).
  */
 
+/*
+ * Instrument Sans, self-hosted. scripts/subset-fonts.py builds the files; the roman one is
+ * preloaded in docusaurus.config.ts; webpackIgnore keeps the URLs as written (webpack would
+ * rename the files and inline the small one), so the preload and the stylesheet ask for the
+ * same file. Its default figures are proportional, for running text;
+ * amounts that line up in columns set font-variant-numeric: tabular-nums.
+ */
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: /* webpackIgnore: true */ url("/fonts/instrument-sans.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: /* webpackIgnore: true */ url("/fonts/instrument-sans-italic.woff2") format("woff2");
+}
+
+/*
+ * Instrument Sans has no ₿, so it comes from IBM Plex Sans at the same weight, scaled to
+ * Instrument's cap height (720 vs 698 units), instead of from whatever face the system picks.
+ * The file is only fetched on pages that show a ₿.
+ */
+@font-face {
+  font-family: "Payjoin Bitcoin Sign";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 103.15%;
+  unicode-range: U+20BF;
+  src: /* webpackIgnore: true */ url("/fonts/bitcoin-sign.woff2") format("woff2");
+}
+
+:root {
+  --ifm-font-family-base: "Instrument Sans", "Payjoin Bitcoin Sign", system-ui, -apple-system,
+    "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
+  --ifm-heading-font-family: var(--ifm-font-family-base);
+}
+
+/* Form controls take the browser's own face unless told to inherit. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
 [data-theme="dark"] {
   --ifm-color-primary: #f75394;
   --ifm-color-primary-dark: #f63382;

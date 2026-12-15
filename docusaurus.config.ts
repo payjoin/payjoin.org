@@ -28,6 +28,20 @@ const config: Config = {
   },
   themes: ['@docusaurus/theme-mermaid'],
 
+  // Every weight of the roman face is in this one file, so the hero needs no other.
+  headTags: [
+    {
+      tagName: "link",
+      attributes: {
+        rel: "preload",
+        href: "/fonts/instrument-sans.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossorigin: "anonymous",
+      },
+    },
+  ],
+
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
   // may want to replace "en" with "zh-Hans".
