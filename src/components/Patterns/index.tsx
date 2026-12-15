@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import type { Engine, Kind } from "./engine";
 import styles from "./styles.module.css";
 
@@ -8,8 +9,10 @@ import styles from "./styles.module.css";
  * motion, ever sees. The code that moves it loads on the visitor's first pointer move or scroll,
  * since nothing moves before then anyway.
  */
-export function PatternField({ kind, className = "" }: { kind: Kind; className?: string }) {
-  return <div className={`${styles.field} ${styles[kind]} ${className}`} data-pattern={kind} aria-hidden="true" />;
+export function PatternField({ kind, className = "", style }: { kind: Kind; className?: string; style?: CSSProperties }) {
+  return (
+    <div className={`${styles.field} ${styles[kind]} ${className}`} data-pattern={kind} aria-hidden="true" style={style} />
+  );
 }
 
 const PAUSE_KEY = "payjoin:patterns-paused";
@@ -29,6 +32,21 @@ const readPaused = () => {
     return false;
   }
 };
+
+/** The divider between sections is only drawn when the page is opened with ?sep=1. */
+export function useDividers() {
+  const [on, setOn] = useState(false);
+  useEffect(() => setOn(new URLSearchParams(window.location.search).get("sep") === "1"), []);
+  return on;
+}
+
+// The divider only exists with JavaScript, so its small still image is set here rather than in
+// the stylesheet, where the bundler would inline it into the CSS every page loads.
+const BRAID = { backgroundImage: "url(/img/patterns/braid.webp)" };
+
+export function Divider() {
+  return <PatternField kind="braid" className={styles.divider} style={BRAID} />;
+}
 
 /**
  * Loads the pattern code for every field on the page once the visitor first moves the pointer
