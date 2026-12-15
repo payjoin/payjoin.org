@@ -37,11 +37,13 @@ export function Button({ children, variant }) {
  * 3. For square/tall logos (aspect ratio < 2:1), add text prop for visual balance
  *    Example: text="Wallet Name"
  * 4. Wide horizontal logos (aspect ratio > 2:1) don't need text
+ * 5. When Payjoin comes from an add-on rather than the product itself, add badge="Plugin"
  */
-const WalletLogo = ({ href, src, alt, text }) => (
+const WalletLogo = ({ href, src, alt, text = undefined, badge = undefined }) => (
   <a href={href} className="flex items-center gap-3 no-underline hover:no-underline">
     <img className={styles.logoImg} src={src} alt={alt} />
     {text && <span className={styles.logoText}>{text}</span>}
+    {badge && <span className={styles.badge}>{badge}</span>}
   </a>
 );
 
@@ -77,14 +79,16 @@ export default function HeaderContent() {
         </div>
       </div>
       <div className="bg-tertiary w-full box-border flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-16 gap-y-8 px-8 py-12">
-        <WalletLogo href="https://bitmask.app" src="/img/bitmask.svg" alt="bitmasklogo" />
         <WalletLogo href="https://bluewallet.io" src="/img/bluewallet.svg" alt="bluewallet logo" />
-        <WalletLogo href="https://btcpayserver.org" src="/img/btcpay.svg" alt="btcpayserver logo" />
+        <WalletLogo
+          href="https://github.com/ValeraFinebits/btcpayserver-payjoin-plugin"
+          src="/img/btcpay.svg"
+          alt="BTCPay Server Payjoin plugin"
+          badge="Plugin"
+        />
         <WalletLogo href="https://cakewallet.com" src="/img/cakewallet.svg" alt="Cake Wallet logo" />
         <WalletLogo href="https://wallet.bullbitcoin.com" src="/img/bullbitcoin.png" alt="BULL wallet logo" />
-        <WalletLogo href="https://github.com/JoinMarket-Org/joinmarket-clientserver" src="/img/joinmarket.png" alt="joinmarket logo" />
         <WalletLogo href="https://sparrowwallet.com" src="/img/sparrow.png" alt="sparrow logo" text="Sparrow Wallet" />
-        <WalletLogo href="https://wasabiwallet.io" src="/img/wasabi.svg" alt="wasabi logo" />
       </div>
     </div>
   );

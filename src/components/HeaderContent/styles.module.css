@@ -12,3 +12,15 @@
   @apply text-white text-2xl font-semibold;
   white-space: nowrap;
 }
+
+.badge {
+  @apply text-white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 0.25rem;
+  white-space: nowrap;
+}
