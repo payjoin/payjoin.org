@@ -6,12 +6,6 @@ import styles from "./styles.module.css";
 
 /** Radius of the glass over the loupe's width, from LoupeArt (41 of 100 units). */
 const GLASS_RADIUS = 0.41;
-/**
- * How far the drawing reaches left and right of the loupe's centre, over its width: the rim on
- * the left, the handle's end on the right (LoupeArt's handle reaches 59 units out at 45 degrees).
- */
-const REACH_LEFT = 0.5;
-const REACH_RIGHT = 0.59;
 /** How much larger the loupe is drawn while it is held, as if lifted toward the eye. */
 const HELD_SCALE = 1.04;
 const DRAG_START_PX = 6;
@@ -59,24 +53,6 @@ export default function Loupe({ boardRef, sceneKey }: LoupeProps) {
     return board && loupe && wrap && socket ? { board, loupe, wrap, socket } : null;
   }, [boardRef]);
 
-  // Out of its socket, the whole loupe stays inside the board's box, which on a phone is the
-  // page's content box. On a phone the join it is set on is at the screen's edge, so without this
-  // half of the glass would be off screen. Only the left-right position is bounded.
-  const bounded = useCallback(
-    (at: Spot, scale: number): Spot => {
-      const found = parts();
-      if (!found) return at;
-      const boardBox = found.board.getBoundingClientRect();
-      const wrapBox = found.wrap.getBoundingClientRect();
-      const size = found.loupe.offsetWidth * scale;
-      const lowest = boardBox.left + size * REACH_LEFT;
-      const highest = boardBox.right - size * REACH_RIGHT;
-      const x = Math.min(highest, Math.max(lowest, wrapBox.left + at.x * wrapBox.width));
-      return { x: (x - wrapBox.left) / wrapBox.width, y: at.y };
-    },
-    [parts],
-  );
-
   // Positions are written straight to CSS variables: the loupe follows the pointer every frame,
   // and the clipped drawing under the glass has to move with it.
   const place = useCallback(() => {
@@ -87,10 +63,8 @@ export default function Loupe({ boardRef, sceneKey }: LoupeProps) {
     const wrapBox = wrap.getBoundingClientRect();
     const socketBox = socket.getBoundingClientRect();
     const size = loupe.offsetWidth;
-    const scale = spot.current ? (held.current ? HELD_SCALE : 1) : socketBox.width / size;
-    const at = spot.current && bounded(spot.current, scale);
-    // Set down, it is kept where it is drawn, also after the page is resized.
-    if (at && !held.current) spot.current = at;
+    const at = spot.current;
+    const scale = at ? (held.current ? HELD_SCALE : 1) : socketBox.width / size;
     const x = at ? wrapBox.left + at.x * wrapBox.width : socketBox.left + socketBox.width / 2;
     const y = at ? wrapBox.top + at.y * wrapBox.height : socketBox.top + socketBox.height / 2;
     loupe.style.setProperty("--pjd-loupe-x", `${x - boardBox.left}px`);
@@ -101,13 +75,12 @@ export default function Loupe({ boardRef, sceneKey }: LoupeProps) {
     wrap.style.setProperty("--pjd-glass-x", `${x - wrapBox.left}px`);
     wrap.style.setProperty("--pjd-glass-y", `${y - wrapBox.top}px`);
     wrap.style.setProperty("--pjd-glass-r", `${at ? size * GLASS_RADIUS * scale : 0}px`);
-  }, [parts, bounded]);
+  }, [parts]);
 
   const settle = useCallback(
     (next: Spot | null) => {
       const was = !!spot.current;
-      // Kept as drawn, so the next arrow key moves it from where it is seen.
-      spot.current = next && bounded(next, 1);
+      spot.current = next;
       place();
       setOut(!!next);
       if (!!next === was) return;
@@ -117,7 +90,7 @@ export default function Loupe({ boardRef, sceneKey }: LoupeProps) {
           : "Loupe put down. The names are back.",
       );
     },
-    [place, bounded],
+    [place],
   );
 
   // Where a tap or Enter puts it: on the inputs. Once the visitor's coin is in, on the line
@@ -137,8 +110,9 @@ export default function Loupe({ boardRef, sceneKey }: LoupeProps) {
       groups.length > 1
         ? (groups[0].bottom + groups[1].top) / 2
         : (groups[0].top + groups[0].bottom) / 2;
-    // Just right of the brackets; `settle` moves it further right where the board's edge is near.
-    return { x: (glass * 0.72) / wrapBox.width, y: (y - wrapBox.top) / wrapBox.height };
+    // On a phone the bracket is at the screen's edge. Keep the whole rim on screen.
+    const x = Math.max(glass * 0.72, loupe.offsetWidth / 2 - wrapBox.left + 2);
+    return { x: x / wrapBox.width, y: (y - wrapBox.top) / wrapBox.height };
   }, [parts]);
 
   useLayoutEffect(() => {
@@ -217,12 +191,11 @@ export default function Loupe({ boardRef, sceneKey }: LoupeProps) {
     }, 0);
     const wrapBox = found.wrap.getBoundingClientRect();
     const margin = found.loupe.offsetWidth / 4;
-    // Judged where it is drawn, not where the pointer would have put it past the board's edge.
-    const dropped = bounded(spot.current, 1);
-    const x = dropped.x * wrapBox.width;
-    const y = dropped.y * wrapBox.height;
+    const x = spot.current.x * wrapBox.width;
+    const y = spot.current.y * wrapBox.height;
     const onTransaction =
       x >= -margin && x <= wrapBox.width + margin && y >= -margin && y <= wrapBox.height + margin;
+    const dropped = spot.current;
     // `settle` announces a change from where the loupe was, and that is where the drag began.
     spot.current = out ? dropped : null;
     settle(onTransaction ? dropped : null);
