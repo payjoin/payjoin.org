@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 2,
+  "$comment": "REGTEST DEMO KEYS - PUBLISHED DELIBERATELY AND WORTHLESS. NEVER SEND REAL BITCOIN TO THESE ADDRESSES.",
+  "network": "regtest",
+  "seed": "payjoin.org homepage click-through fixture v1",
+  "amountSat": 100000,
+  "payeeAmountSat": 240000,
+  "generator": {
+    "rustPayjoinCommit": "ad90f02568346ea9a2bb36e74225650e69f56f58",
+    "command": "cargo run --manifest-path scripts/site-demo-fixture/Cargo.toml --locked -- --write src/components/SiteDemo/fixture.json --states src/components/SiteDemo/states.json"
+  },
+  "uri": {
+    "address": "bcrt1qx7608uyf36gql6lwvfrmwyn0x8s77hwy8c4dw8",
+    "amountSat": 100000,
+    "endpoint": "https://example.invalid/payjoin",
+    "payjoinUri": "bitcoin:bcrt1qx7608uyf36gql6lwvfrmwyn0x8s77hwy8c4dw8?amount=0.001&pjos=0&pj=HTTPS://EXAMPLE.INVALID/payjoin"
+  },
+  "wallets": {
+    "receiver": {
+      "label": "receiver",
+      "addressType": "p2wpkh",
+      "balanceSat": 350000,
+      "receive": {
+        "path": "receiver/receive",
+        "wif": "cNRMuDb67Yk9sqCb5ZN5g181zkaVf4wKcKWoUAN4i4sUGyTc4D3Q",
+        "pubkey": "03ecbc4aa75b329e70b1fc3587ffd2aa4ace7d0b8ce056ef6d20a9bfb7c2690391",
+        "address": "bcrt1qx7608uyf36gql6lwvfrmwyn0x8s77hwy8c4dw8",
+        "scriptPubkey": "001437b4f3f0898e900febee6247b7126f31e1ef5dc4"
+      },
+      "change": {
+        "path": "receiver/change",
+        "wif": "cSfi6QrCNbAAjrWep4okkZu2wi2ArLGK1FAx3vjAHxXcJBeyRgBq",
+        "pubkey": "033b47664cf48a69a925f3a99c33354d770a6a8a7f3c86d201773394e70e89edf6",
+        "address": "bcrt1q8ws2k0x5wcqy9v8rtsmyrmhq5huhy5zr8w97q7",
+        "scriptPubkey": "00143ba0ab3cd4760042b0e35c3641eee0a5f9725043"
+      },
+      "utxos": [
+        {
+          "txid": "57e7512a9551fa60aacff035a1460bd68af24cd38d1df1beb908293e7062eca8",
+          "vout": 0,
+          "valueSat": 350000,
+          "path": "receiver/coin/0",
+          "wif": "cVsHu5cNzoxz4nL6maoT8MLT1gc2bm4FFCBrn6Eku843JyZsRbKC",
+          "pubkey": "020cb3ba15fa0b75f9e2a78aac7e7de346061afc0e08b5fdbe6531982ae16d31f6",
+          "address": "bcrt1qsc4k8p4u5mc0723epctygac9pce350gaua2ndu",
+          "scriptPubkey": "0014862b6386bca6f0ff2a390e164477050e331a3d1d"
+        }
+      ]
+    },
+    "sender": {
+      "label": "sender",
+      "addressType": "p2wpkh",
+      "balanceSat": 500000,
+      "receive": {
+        "path": "sender/receive",
+        "wif": "cSzBnSv9hnwzgttm7XizN31J7ZaJQUJktV2yosMsPu4M7bwTfuRL",
+        "pubkey": "02f3bcbb0a3851a0bbd89a1af260bde8f344d569167f6020979c78ff1999c9e930",
+        "address": "bcrt1qtj6zk0whr2rt3cqgjrdxkl565vv7v40nvc6st8",
+        "scriptPubkey": "00145cb42b3dd71a86b8e00890da6b7e9aa319e655f3"
+      },
+      "change": {
+        "path": "sender/change",
+        "wif": "cPa7vNUsK6NhDYF4sRVzv2kZrPbmzakNrQimYA1f7fsnbz8VWGe5",
+        "pubkey": "03d9dea191d382ef6cf9a77b72da3aafb3225827776925ce8430728462ddce5314",
+        "address": "bcrt1qzfy3q9rjfpgqjneuvrnhmndmy9ume59zyr7pm3",
+        "scriptPubkey": "001412491014724850094f3c60e77dcdbb2179bcd0a2"
+      },
+      "utxos": [
+        {
+          "txid": "cf7558374628e7aac0285a496a788f2819a327aacbf9b156f6885ab2a03ffe72",
+          "vout": 0,
+          "valueSat": 80000,
+          "path": "sender/coin/0",
+          "wif": "cUV8fFRSLgKMZvAfbXh7MzZYognMPqNKJLCuBJbseoEGt6mxiu3u",
+          "pubkey": "02ac679af64712faf1621f40d1acfbed99dc4b98a2f668183580d582383e138e00",
+          "address": "bcrt1q83j9mztj79genejhyg58qju9m6nzqmymh6peqz",
+          "scriptPubkey": "00143c645d8972f15199e6572228704b85dea6206c9b"
+        },
+        {
+          "txid": "cf7558374628e7aac0285a496a788f2819a327aacbf9b156f6885ab2a03ffe72",
+          "vout": 1,
+          "valueSat": 200000,
+          "path": "sender/coin/1",
+          "wif": "cUqDtXpKwqtAAEYuHwmLq7QA5c9WvVuKt27AJD13Z5TSAanUdNZQ",
+          "pubkey": "0289cbf4913da97a085ac4073aa1f6fe076a4656810c2915a515a318031a4dbc2a",
+          "address": "bcrt1qqqh88p49u88ylyz0k22e9d0uwwha97p6dcjh5u",
+          "scriptPubkey": "0014002e7386a5e1ce4f904fb29592b5fc73afd2f83a"
+        },
+        {
+          "txid": "cf7558374628e7aac0285a496a788f2819a327aacbf9b156f6885ab2a03ffe72",
+          "vout": 2,
+          "valueSat": 220000,
+          "path": "sender/coin/2",
+          "wif": "cUB3ChWDXZiUnsmczpeyC9KdkWqGGP66R3aBmBMtNhsDM9V8gXcd",
+          "pubkey": "022098e475ff4b0b7d6d4417c2f45dbeed4c0f3a870e838477aaf3429d207ed31c",
+          "address": "bcrt1qdqeaphaln6gz92j00seg9hce2tw7uxggvt09jd",
+          "scriptPubkey": "00146833d0dfbf9e9022aa4f7c3282df1952ddee1908"
+        }
+      ]
+    }
+  },
+  "payee": {
+    "path": "payee/receive",
+    "wif": "cUQe8kR5T1bmGL96tForRquX75fJMKhm5EWMSt1ib1YfhaGHAQgW",
+    "pubkey": "03b4ab0fa0c3cefc0150f73f244fc424c262e7819c1e1ed8381fd6e6d1a7b40bd5",
+    "address": "bcrt1qf2tv5d6rygw8hhkqlh474sl5h7rw860e4ksrn7",
+    "scriptPubkey": "00144a96ca3743221c7bdec0fdebeac3f4bf86e3e9f9"
+  },
+  "original": {
+    "psbt": "cHNidP8BAJoCAAAAAnL+P6CyWoj2VrH5y6onoxkoj3hqSVoowKrnKEY3WHXPAAAAAAD9////cv4/oLJaiPZWsfnLqiejGSiPeGpJWijAqucoRjdYdc8BAAAAAP3///8CoIYBAAAAAAAWABQ3tPPwiY6QD+vuYke3Em8x4e9dxH+9AgAAAAAAFgAUEkkQFHJIUAlPPGDnfc27IXm80KIAAAAAAAEBH4A4AQAAAAAAFgAUPGRdiXLxUZnmVyIocEuF3qYgbJsBCGsCRzBEAiBsy6ZVeBwyQMoKTZaJ47yfH5YZPmPm0NUsPONkb2HKGgIgLsUiMWe+b/P/5O99L7x5lbnY+xeET7aEvHGSHoDXMg0BIQKsZ5r2RxL68WIfQNGs++2Z3EuYovZoGDWA1YI4PhOOAAABAR9ADQMAAAAAABYAFAAuc4al4c5PkE+ylZK1/HOv0vg6AQhrAkcwRAIgcEQOPVk88oIFTCdz/pzBkztUvtOD4PmtBDLkHqG3MsoCIBeaY8gccTrLBSom0og5msj7DsIsxx1KirOPe8Li2k1gASECicv0kT2peghaxAc6ofb+B2pGVoEMKRWlFaMYAxpNvCoAAAA=",
+    "rawHex": "0200000000010272fe3fa0b25a88f656b1f9cbaa27a319288f786a495a28c0aae72846375875cf0000000000fdffffff72fe3fa0b25a88f656b1f9cbaa27a319288f786a495a28c0aae72846375875cf0100000000fdffffff02a08601000000000016001437b4f3f0898e900febee6247b7126f31e1ef5dc47fbd02000000000016001412491014724850094f3c60e77dcdbb2179bcd0a20247304402206ccba655781c3240ca0a4d9689e3bc9f1f96193e63e6d0d52c3ce3646f61ca1a02202ec5223167be6ff3ffe4ef7d2fbc7995b9d8fb17844fb684bc71921e80d7320d012102ac679af64712faf1621f40d1acfbed99dc4b98a2f668183580d582383e138e0002473044022070440e3d593cf282054c2773fe9cc1933b54bed383e0f9ad0432e41ea1b732ca0220179a63c81c713acb052a26d288399ac8fb0ec22cc71d4a8ab38f7bc2e2da4d6001210289cbf4913da97a085ac4073aa1f6fe076a4656810c2915a515a318031a4dbc2a00000000",
+    "transaction": {
+      "txid": "35aa227d36b32396a5be07240c954e6a49a49d1c5930e8b6cc1797ed9e48b49a",
+      "feeSat": 417,
+      "feeRateSatPerVb": 2.0048076923076925,
+      "vsize": 208,
+      "weight": 832,
+      "inputs": [
+        {
+          "txid": "cf7558374628e7aac0285a496a788f2819a327aacbf9b156f6885ab2a03ffe72",
+          "vout": 0,
+          "outpoint": "cf7558374628e7aac0285a496a788f2819a327aacbf9b156f6885ab2a03ffe72:0",
+          "valueSat": 80000,
+          "address": "bcrt1q83j9mztj79genejhyg58qju9m6nzqmymh6peqz",
+          "party": "sender"
+        },
+        {
+          "txid": "cf7558374628e7aac0285a496a788f2819a327aacbf9b156f6885ab2a03ffe72",
+          "vout": 1,
+          "outpoint": "cf7558374628e7aac0285a496a788f2819a327aacbf9b156f6885ab2a03ffe72:1",
+          "valueSat": 200000,
+          "address": "bcrt1qqqh88p49u88ylyz0k22e9d0uwwha97p6dcjh5u",
+          "party": "sender"
+        }
+      ],
+      "outputs": [
+        {
+          "vout": 0,
+          "valueSat": 100000,
+          "address": "bcrt1qx7608uyf36gql6lwvfrmwyn0x8s77hwy8c4dw8",
+          "party": "receiver",
+          "isChange": false
+        },
+        {
+          "vout": 1,
+          "valueSat": 179583,
+          "address": "bcrt1qzfy3q9rjfpgqjneuvrnhmndmy9ume59zyr7pm3",
+          "party": "sender",
+          "isChange": true
+        }
+      ]
+    }
+  },
+  "payjoin": {
+    "proposalPsbt": "cHNidP8BAMMCAAAAA3L+P6CyWoj2VrH5y6onoxkoj3hqSVoowKrnKEY3WHXPAAAAAAD9////cv4/oLJaiPZWsfnLqiejGSiPeGpJWijAqucoRjdYdc8BAAAAAP3///+o7GJwPikIub7xHY3TTPKK1gtGoTXwz6pg+lGVKlHnVwAAAAAA/f///wLQ3QYAAAAAABYAFDe08/CJjpAP6+5iR7cSbzHh713EO70CAAAAAAAWABQSSRAUckhQCU88YOd9zbshebzQogAAAAAAAQEfgDgBAAAAAAAWABQ8ZF2JcvFRmeZXIihwS4XepiBsmwABAR9ADQMAAAAAABYAFAAuc4al4c5PkE+ylZK1/HOv0vg6AAEBHzBXBQAAAAAAFgAUhitjhrym8P8qOQ4WRHcFDjMaPR0BCGsCRzBEAiADVr1Z1fFKX2Ud2PaXMS+5FLImEP0SYYR+Q9nQvFscCgIgXhw+n2WgQ+vnFI/NwkR0GG8YiCgwh4u9m0C5Puk38cwBIQIMs7oV+gt1+eKniqx+feNGBhr8Dgi1/b5lMZgq4W0x9gAAAA==",
+    "finalPsbt": "cHNidP8BAMMCAAAAA3L+P6CyWoj2VrH5y6onoxkoj3hqSVoowKrnKEY3WHXPAAAAAAD9////cv4/oLJaiPZWsfnLqiejGSiPeGpJWijAqucoRjdYdc8BAAAAAP3///+o7GJwPikIub7xHY3TTPKK1gtGoTXwz6pg+lGVKlHnVwAAAAAA/f///wLQ3QYAAAAAABYAFDe08/CJjpAP6+5iR7cSbzHh713EO70CAAAAAAAWABQSSRAUckhQCU88YOd9zbshebzQogAAAAAAAQEfgDgBAAAAAAAWABQ8ZF2JcvFRmeZXIihwS4XepiBsmwEIawJHMEQCIBRi5rQJPkC5y05YE5+E975y2DMPPPG1MDO2G6mTpPLbAiABBDoSseCJwg9AIh6d9ctd3AAy4x2wHZs/Z0xrIn++CAEhAqxnmvZHEvrxYh9A0az77ZncS5ii9mgYNYDVgjg+E44AAAEBH0ANAwAAAAAAFgAUAC5zhqXhzk+QT7KVkrX8c6/S+DoBCGsCRzBEAiBY5Zb2q9ty4G4VWgmpum0bNP8T416NXuq+JQxFKYdOXwIgHTqU4KJfotjcQleOrmOaiHa2LTzOUZXat+L5USdC0qABIQKJy/SRPal6CFrEBzqh9v4HakZWgQwpFaUVoxgDGk28KgABAR8wVwUAAAAAABYAFIYrY4a8pvD/KjkOFkR3BQ4zGj0dAQhrAkcwRAIgA1a9WdXxSl9lHdj2lzEvuRSyJhD9EmGEfkPZ0LxbHAoCIF4cPp9loEPr5xSPzcJEdBhvGIgoMIeLvZtAuT7pN/HMASECDLO6FfoLdfnip4qsfn3jRgYa/A4Itf2+ZTGYKuFtMfYAAAA=",
+    "rawHex": "0200000000010372fe3fa0b25a88f656b1f9cbaa27a319288f786a495a28c0aae72846375875cf0000000000fdffffff72fe3fa0b25a88f656b1f9cbaa27a319288f786a495a28c0aae72846375875cf0100000000fdffffffa8ec62703e2908b9bef11d8dd34cf28ad60b46a135f0cfaa60fa51952a51e7570000000000fdffffff02d0dd06000000000016001437b4f3f0898e900febee6247b7126f31e1ef5dc43bbd02000000000016001412491014724850094f3c60e77dcdbb2179bcd0a20247304402201462e6b4093e40b9cb4e58139f84f7be72d8330f3cf1b53033b61ba993a4f2db022001043a12b1e089c20f40221e9df5cb5ddc0032e31db01d9b3f674c6b227fbe08012102ac679af64712faf1621f40d1acfbed99dc4b98a2f668183580d582383e138e0002473044022058e596f6abdb72e06e155a09a9ba6d1b34ff13e35e8d5eeabe250c4529874e5f02201d3a94e0a25fa2d8dc42578eae639a8876b62d3cce5195dab7e2f9512742d2a001210289cbf4913da97a085ac4073aa1f6fe076a4656810c2915a515a318031a4dbc2a0247304402200356bd59d5f14a5f651dd8f697312fb914b22610fd1261847e43d9d0bc5b1c0a02205e1c3e9f65a043ebe7148fcdc24474186f18882830878bbd9b40b93ee937f1cc0121020cb3ba15fa0b75f9e2a78aac7e7de346061afc0e08b5fdbe6531982ae16d31f600000000",
+    "transaction": {
+      "txid": "9063abfebf3f28e8474eed13d66bd25e97793461bf9515d0a75836c2bcd984d1",
+      "feeSat": 485,
+      "feeRateSatPerVb": 1.7572463768115942,
+      "vsize": 276,
+      "weight": 1103,
+      "inputs": [
+        {
+          "txid": "cf7558374628e7aac0285a496a788f2819a327aacbf9b156f6885ab2a03ffe72",
+          "vout": 0,
+          "outpoint": "cf7558374628e7aac0285a496a788f2819a327aacbf9b156f6885ab2a03ffe72:0",
+          "valueSat": 80000,
+          "address": "bcrt1q83j9mztj79genejhyg58qju9m6nzqmymh6peqz",
+          "party": "sender"
+        },
+        {
+          "txid": "cf7558374628e7aac0285a496a788f2819a327aacbf9b156f6885ab2a03ffe72",
+          "vout": 1,
+          "outpoint": "cf7558374628e7aac0285a496a788f2819a327aacbf9b156f6885ab2a03ffe72:1",
+          "valueSat": 200000,
+          "address": "bcrt1qqqh88p49u88ylyz0k22e9d0uwwha97p6dcjh5u",
+          "party": "sender"
+        },
+        {
+          "txid": "57e7512a9551fa60aacff035a1460bd68af24cd38d1df1beb908293e7062eca8",
+          "vout": 0,
+          "outpoint": "57e7512a9551fa60aacff035a1460bd68af24cd38d1df1beb908293e7062eca8:0",
+          "valueSat": 350000,
+          "address": "bcrt1qsc4k8p4u5mc0723epctygac9pce350gaua2ndu",
+          "party": "receiver"
+        }
+      ],
+      "outputs": [
+        {
+          "vout": 0,
+          "valueSat": 450000,
+          "address": "bcrt1qx7608uyf36gql6lwvfrmwyn0x8s77hwy8c4dw8",
+          "party": "receiver",
+          "isChange": false
+        },
+        {
+          "vout": 1,
+          "valueSat": 179515,
+          "address": "bcrt1qzfy3q9rjfpgqjneuvrnhmndmy9ume59zyr7pm3",
+          "party": "sender",
+          "isChange": true
+        }
+      ]
+    }
+  },
+  "forwarding": {
+    "proposalPsbt": "cHNidP8BAOICAAAAA3L+P6CyWoj2VrH5y6onoxkoj3hqSVoowKrnKEY3WHXPAAAAAAD9////cv4/oLJaiPZWsfnLqiejGSiPeGpJWijAqucoRjdYdc8BAAAAAP3///+o7GJwPikIub7xHY3TTPKK1gtGoTXwz6pg+lGVKlHnVwAAAAAA/f///wMxNAMAAAAAABYAFDe08/CJjpAP6+5iR7cSbzHh713EO70CAAAAAAAWABQSSRAUckhQCU88YOd9zbshebzQooCpAwAAAAAAFgAUSpbKN0MiHHvewP3r6sP0v4bj6fkAAAAAAAEBH4A4AQAAAAAAFgAUPGRdiXLxUZnmVyIocEuF3qYgbJsAAQEfQA0DAAAAAAAWABQALnOGpeHOT5BPspWStfxzr9L4OgABAR8wVwUAAAAAABYAFIYrY4a8pvD/KjkOFkR3BQ4zGj0dAQhsAkgwRQIhAO8QYo0gidOpnuN1NT8g8gtyhAPJY9x3AfkFz1M0b1S1AiBYsZxX7lR725S4H5jLo2vc/UYW9B7NNWl0uDlH540LiwEhAgyzuhX6C3X54qeKrH5940YGGvwOCLX9vmUxmCrhbTH2AAAAAA==",
+    "finalPsbt": "cHNidP8BAOICAAAAA3L+P6CyWoj2VrH5y6onoxkoj3hqSVoowKrnKEY3WHXPAAAAAAD9////cv4/oLJaiPZWsfnLqiejGSiPeGpJWijAqucoRjdYdc8BAAAAAP3///+o7GJwPikIub7xHY3TTPKK1gtGoTXwz6pg+lGVKlHnVwAAAAAA/f///wMxNAMAAAAAABYAFDe08/CJjpAP6+5iR7cSbzHh713EO70CAAAAAAAWABQSSRAUckhQCU88YOd9zbshebzQooCpAwAAAAAAFgAUSpbKN0MiHHvewP3r6sP0v4bj6fkAAAAAAAEBH4A4AQAAAAAAFgAUPGRdiXLxUZnmVyIocEuF3qYgbJsBCGsCRzBEAiBLW0iM0jlLIleez+C25HyKQ0kyfY6eapNnmV1OWINx2wIgff53q5GVTedOii0wA7+QZ7D3Kw1tLL9XBmyrWQvZnLoBIQKsZ5r2RxL68WIfQNGs++2Z3EuYovZoGDWA1YI4PhOOAAABAR9ADQMAAAAAABYAFAAuc4al4c5PkE+ylZK1/HOv0vg6AQhsAkgwRQIhAKpNlp2jhJKj3iM6Z1BEX6oFipKVJ2rqz6ae40m4Oh3EAiAvjYqa6K17Htfry8vzDGHi9sie8EclK0O0Yr3//Y0d0gEhAonL9JE9qXoIWsQHOqH2/gdqRlaBDCkVpRWjGAMaTbwqAAEBHzBXBQAAAAAAFgAUhitjhrym8P8qOQ4WRHcFDjMaPR0BCGwCSDBFAiEA7xBijSCJ06me43U1PyDyC3KEA8lj3HcB+QXPUzRvVLUCIFixnFfuVHvblLgfmMuja9z9Rhb0Hs01aXS4OUfnjQuLASECDLO6FfoLdfnip4qsfn3jRgYa/A4Itf2+ZTGYKuFtMfYAAAAA",
+    "rawHex": "0200000000010372fe3fa0b25a88f656b1f9cbaa27a319288f786a495a28c0aae72846375875cf0000000000fdffffff72fe3fa0b25a88f656b1f9cbaa27a319288f786a495a28c0aae72846375875cf0100000000fdffffffa8ec62703e2908b9bef11d8dd34cf28ad60b46a135f0cfaa60fa51952a51e7570000000000fdffffff03313403000000000016001437b4f3f0898e900febee6247b7126f31e1ef5dc43bbd02000000000016001412491014724850094f3c60e77dcdbb2179bcd0a280a90300000000001600144a96ca3743221c7bdec0fdebeac3f4bf86e3e9f90247304402204b5b488cd2394b22579ecfe0b6e47c8a4349327d8e9e6a9367995d4e588371db02207dfe77ab91954de74e8a2d3003bf9067b0f72b0d6d2cbf57066cab590bd99cba012102ac679af64712faf1621f40d1acfbed99dc4b98a2f668183580d582383e138e0002483045022100aa4d969da38492a3de233a6750445faa058a9295276aeacfa69ee349b83a1dc402202f8d8a9ae8ad7b1ed7ebcbcbf30c61e2f6c89ef047252b43b462bdfffd8d1dd201210289cbf4913da97a085ac4073aa1f6fe076a4656810c2915a515a318031a4dbc2a02483045022100ef10628d2089d3a99ee375353f20f20b728403c963dc7701f905cf53346f54b5022058b19c57ee547bdb94b81f98cba36bdcfd4616f41ecd356974b83947e78d0b8b0121020cb3ba15fa0b75f9e2a78aac7e7de346061afc0e08b5fdbe6531982ae16d31f600000000",
+    "transaction": {
+      "txid": "7b94493b4d984b60901fbd38e99ccbd052888475727b8aa714d2239c47b678f7",
+      "feeSat": 516,
+      "feeRateSatPerVb": 1.6753246753246753,
+      "vsize": 308,
+      "weight": 1229,
+      "inputs": [
+        {
+          "txid": "cf7558374628e7aac0285a496a788f2819a327aacbf9b156f6885ab2a03ffe72",
+          "vout": 0,
+          "outpoint": "cf7558374628e7aac0285a496a788f2819a327aacbf9b156f6885ab2a03ffe72:0",
+          "valueSat": 80000,
+          "address": "bcrt1q83j9mztj79genejhyg58qju9m6nzqmymh6peqz",
+          "party": "sender"
+        },
+        {
+          "txid": "cf7558374628e7aac0285a496a788f2819a327aacbf9b156f6885ab2a03ffe72",
+          "vout": 1,
+          "outpoint": "cf7558374628e7aac0285a496a788f2819a327aacbf9b156f6885ab2a03ffe72:1",
+          "valueSat": 200000,
+          "address": "bcrt1qqqh88p49u88ylyz0k22e9d0uwwha97p6dcjh5u",
+          "party": "sender"
+        },
+        {
+          "txid": "57e7512a9551fa60aacff035a1460bd68af24cd38d1df1beb908293e7062eca8",
+          "vout": 0,
+          "outpoint": "57e7512a9551fa60aacff035a1460bd68af24cd38d1df1beb908293e7062eca8:0",
+          "valueSat": 350000,
+          "address": "bcrt1qsc4k8p4u5mc0723epctygac9pce350gaua2ndu",
+          "party": "receiver"
+        }
+      ],
+      "outputs": [
+        {
+          "vout": 0,
+          "valueSat": 209969,
+          "address": "bcrt1qx7608uyf36gql6lwvfrmwyn0x8s77hwy8c4dw8",
+          "party": "receiver",
+          "isChange": false
+        },
+        {
+          "vout": 1,
+          "valueSat": 179515,
+          "address": "bcrt1qzfy3q9rjfpgqjneuvrnhmndmy9ume59zyr7pm3",
+          "party": "sender",
+          "isChange": true
+        },
+        {
+          "vout": 2,
+          "valueSat": 240000,
+          "address": "bcrt1qf2tv5d6rygw8hhkqlh474sl5h7rw860e4ksrn7",
+          "party": "payee",
+          "isChange": false
+        }
+      ]
+    }
+  }
+}

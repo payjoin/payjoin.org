@@ -2,7 +2,7 @@ import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import Layout from "@theme/Layout";
 import WhyPayjoin from "../components/HomepageFeatures";
 import HeaderContent from "../components/HeaderContent";
-import FigmaDemo from "../components/FigmaDemo";
+import SiteDemo from "../components/SiteDemo";
 import Testimonials from "../components/Testimonials";
 import { LearnMore } from "../components/LearnMore";
 
@@ -18,7 +18,7 @@ export default function Home(): JSX.Element {
           <HeaderContent />
           <WhyPayjoin />
           <Testimonials />
-          <FigmaDemo />
+          <SiteDemo />
           <LearnMore />
         </div>
      </main>

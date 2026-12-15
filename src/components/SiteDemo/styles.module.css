@@ -1,0 +1,566 @@
+/*
+ * Homepage demo. Everything an aesthetic would change is a token on .section; the rules below
+ * read only tokens.
+ */
+.section {
+  /* Literal values, not Infima's variables: those follow data-theme, which the site sets to
+     dark by script, so without JavaScript they would be the light theme's. */
+  --pjd-bg: theme("colors.tertiary.DEFAULT");
+  --pjd-text: #ffffff;
+  --pjd-muted: #dadde1;
+  --pjd-line: #a4868f;
+  --pjd-box: #1b1b1d;
+  --pjd-accent: theme("colors.primary.DEFAULT");
+  /* Owner colours. Only these carry meaning. */
+  --pjd-sender: theme("colors.primary.DEFAULT");
+  --pjd-you: #54c7ec;
+  --pjd-payee: #ffffff;
+  --pjd-radius: 0.75rem;
+  /* The loupe, and the drawing seen through it with its colour drained. */
+  --pjd-glass: #474548;
+  --pjd-glass-line: #b9b6ba;
+  --pjd-rim-light: #f4ecef;
+  --pjd-rim-dark: #8d7580;
+  --pjd-rim-text: theme("colors.secondary.DEFAULT");
+  --pjd-handle: #2a1520;
+  /* Smaller on the narrowest phones, so the glass covers less than half the transaction. */
+  --pjd-loupe: clamp(9rem, 46vw, 11rem);
+  --pjd-loupe-rest: 0.42;
+  --pjd-loupe-zoom: 1.1;
+  --pjd-land: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  width: 100%;
+  padding: 3rem 1rem;
+  /* The drawing under the glass is enlarged, and may reach past the edge of a phone's screen. */
+  overflow-x: clip;
+  background: var(--pjd-bg);
+  color: var(--pjd-text);
+  text-align: left;
+  /* Clears the fixed navbar when the hero's link scrolls here. */
+  scroll-margin-top: var(--ifm-navbar-height);
+}
+
+.inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.title {
+  margin: 0 0 2rem;
+  font-size: 2.5rem;
+  line-height: 1;
+  text-align: center;
+}
+
+/* The hero's button sends focus here. A ring shows only to someone moving by keyboard. */
+.title:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.title:focus-visible {
+  outline: 3px solid var(--pjd-text);
+  outline-offset: 6px;
+}
+
+/* Alternatives stacked in one grid cell: the cell is as tall as the tallest. */
+.reserved,
+.txwrap {
+  display: grid;
+}
+
+.reserved > *,
+.txwrap > * {
+  grid-area: 1 / 1;
+}
+
+.ghost {
+  visibility: hidden;
+}
+
+.claim {
+  margin: 0 0 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.claim em {
+  color: var(--pjd-you);
+  font-style: normal;
+}
+
+.board {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.txwrap {
+  position: relative;
+}
+
+.tx {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1rem;
+  align-items: start;
+}
+
+.col {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.head {
+  margin: 0;
+  color: var(--pjd-muted);
+  font-size: 0.875rem;
+}
+
+.inputs .head,
+.inputs .under {
+  padding-left: 14px;
+}
+
+.sender {
+  --pjd-owner: var(--pjd-sender);
+}
+
+.you {
+  --pjd-owner: var(--pjd-you);
+}
+
+.payee {
+  --pjd-owner: var(--pjd-payee);
+}
+
+/* The usual reading, drawn: a bracket around inputs taken to share an owner. */
+.group {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 14px;
+}
+
+.group::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 8px;
+  border: 2px solid var(--pjd-owner, var(--pjd-glass-line));
+  border-right: 0;
+  border-radius: 5px 0 0 5px;
+}
+
+.box,
+.slot {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3.6rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--pjd-radius);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.box {
+  border: 1px solid var(--pjd-line);
+  border-left: 6px solid var(--pjd-owner, var(--pjd-glass-line));
+  background: var(--pjd-box);
+}
+
+.box b {
+  display: block;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.who {
+  display: block;
+  color: var(--pjd-muted);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.marked b {
+  text-decoration: underline 2px var(--pjd-accent);
+  text-underline-offset: 4px;
+}
+
+/* Where the next thing will go, the size of the box that will replace it. */
+.slot {
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--pjd-line);
+  color: var(--pjd-muted);
+  font-size: 0.8125rem;
+  /* Two lines of this must fit the minimum height, or the slot is taller than its box. */
+  line-height: 1.3;
+  text-align: center;
+}
+
+.inputs .slot {
+  width: auto;
+  margin-left: 14px;
+}
+
+.over {
+  border-color: var(--pjd-text);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--pjd-text);
+}
+
+.under {
+  min-height: 2.6rem;
+  margin: 0.25rem 0 0;
+  color: var(--pjd-muted);
+  font-size: 0.875rem;
+}
+
+.question {
+  color: var(--pjd-text);
+  font-weight: 700;
+}
+
+/* What the chain records. Names keep their space so every box stays where it is. */
+.chain .box {
+  border-color: var(--pjd-glass-line);
+}
+
+.chain .who,
+.chain .slot,
+.chain .verdict {
+  visibility: hidden;
+}
+
+.chain .marked b {
+  text-decoration: none;
+}
+
+.chain .head,
+.chain .under {
+  color: var(--pjd-text);
+}
+
+/* The chain's drawing laid over the named one, cut to the circle of the loupe's glass and
+   enlarged about its centre. Loupe.tsx sets the three --pjd-glass-* lengths on .txwrap. */
+.underGlass {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  clip-path: circle(
+    calc(var(--pjd-glass-r, 0px) / var(--pjd-loupe-zoom)) at var(--pjd-glass-x, 0px)
+      var(--pjd-glass-y, 0px)
+  );
+  pointer-events: none;
+  transform: scale(var(--pjd-loupe-zoom));
+  transform-origin: var(--pjd-glass-x, 0px) var(--pjd-glass-y, 0px);
+}
+
+.side {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--pjd-line);
+}
+
+/* Room for the item and "Start over" under it, so the loupe's stand below does not move. */
+.tray {
+  min-height: 8.5rem;
+}
+
+.tray .head,
+.stand .head {
+  margin-bottom: 0.5rem;
+}
+
+/* Something in the visitor's wallet. It is the only thing, besides the loupe, that moves. */
+.item {
+  position: relative;
+  max-width: 14rem;
+  padding-right: 2rem;
+  box-shadow: 0 6px 0 -2px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+  /* A touch that starts here drags the item instead of scrolling the page. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.item::after {
+  content: "⠿";
+  position: absolute;
+  top: 50%;
+  right: 0.6rem;
+  color: var(--pjd-line);
+  font-size: 1.25rem;
+  transform: translateY(-50%);
+}
+
+.dragging {
+  z-index: 5;
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.5);
+  cursor: grabbing;
+}
+
+.item:focus-visible,
+.textButton:focus-visible,
+.loupe:focus-visible {
+  outline: 3px solid var(--pjd-text);
+  outline-offset: 3px;
+}
+
+.empty {
+  margin: 0;
+  color: var(--pjd-muted);
+}
+
+.textButton {
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--pjd-text);
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+}
+
+/* The loupe's resting place: a socket its own size, under its name. On a phone, below the
+   wallet, with the hint beside the socket. */
+.stand {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 1rem;
+  align-items: center;
+}
+
+.stand .head {
+  grid-column: 1 / -1;
+}
+
+.socket {
+  position: relative;
+  box-sizing: border-box;
+  width: calc(var(--pjd-loupe) * var(--pjd-loupe-rest));
+  height: calc(var(--pjd-loupe) * var(--pjd-loupe-rest));
+  margin: 0 auto;
+  border: 2px dashed var(--pjd-line);
+  border-radius: 50%;
+}
+
+.resting {
+  position: absolute;
+  inset: -2px;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.45));
+}
+
+.hint {
+  max-width: 16rem;
+  margin: 0;
+  color: var(--pjd-muted);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.loupe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: var(--pjd-loupe);
+  height: var(--pjd-loupe);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: grab;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.45));
+  touch-action: none;
+  transform: translate(calc(var(--pjd-loupe-x, 0px) - 50%), calc(var(--pjd-loupe-y, 0px) - 50%))
+    scale(var(--pjd-loupe-scale, 1));
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The further it is from the page, the longer its shadow. */
+.out {
+  filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.45));
+}
+
+.held {
+  cursor: grabbing;
+  filter: drop-shadow(0 18px 14px rgba(0, 0, 0, 0.5));
+}
+
+.loupeArt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.loupeArt text {
+  fill: var(--pjd-rim-text);
+  font-size: 5.4px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.reading {
+  max-width: 44rem;
+  margin: 1.25rem 0 0;
+}
+
+.aside {
+  max-width: 44rem;
+  margin: 0.5rem 0 0;
+  color: var(--pjd-muted);
+  font-size: 0.875rem;
+}
+
+/* The amount that changed hands: solid while a box shows it, dashed once none does. */
+.amount {
+  border-bottom: 2px solid var(--pjd-accent);
+  white-space: nowrap;
+}
+
+.gone {
+  border-bottom-style: dashed;
+}
+
+.caveat {
+  margin: 1.5rem 0 0;
+  color: var(--pjd-muted);
+  font-size: 0.875rem;
+}
+
+/* Without JavaScript: every scene, drawn as it happened and as the chain records it. */
+.static h3 {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.25rem;
+}
+
+.pair {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.pair figure {
+  margin: 0;
+}
+
+.pair figcaption {
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.record {
+  padding: 0.75rem;
+  border-radius: var(--pjd-radius);
+  background: var(--pjd-glass);
+}
+
+.record .who {
+  display: none;
+}
+
+.record .box {
+  min-height: 0;
+}
+
+@media (min-width: 900px) {
+  .section {
+    --pjd-loupe: 15rem;
+    --pjd-loupe-rest: 0.46;
+    padding: 5rem 2rem;
+  }
+
+  .title {
+    margin-bottom: 3rem;
+    font-size: 3.75rem;
+  }
+
+  .claim {
+    font-size: 1.75rem;
+  }
+
+  .live .board {
+    grid-template-columns: 15rem 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .side {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    order: -1;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .stand {
+    display: block;
+  }
+
+  .socket {
+    margin: 0;
+  }
+
+  .hint {
+    max-width: none;
+    margin-top: 0.35rem;
+  }
+
+  .tx {
+    gap: 0 3rem;
+  }
+
+  .pair {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+/* Three motions, each caused by the visitor: a box landing (set in script), the slot lighting
+   up, and the loupe being lifted or gliding home. */
+@media (prefers-reduced-motion: no-preference) {
+  .item {
+    transition: box-shadow 120ms;
+  }
+
+  .slot {
+    transition:
+      border-color 120ms,
+      background-color 120ms;
+  }
+
+  .loupe[data-ready] {
+    transition:
+      transform 280ms var(--pjd-land),
+      filter 120ms;
+  }
+
+  /* While held it follows the hand exactly. */
+  .loupe[data-ready].held {
+    transition: filter 120ms;
+  }
+}
