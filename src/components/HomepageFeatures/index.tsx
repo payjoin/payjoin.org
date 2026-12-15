@@ -1,4 +1,5 @@
 import Heading from "@theme/Heading";
+import { PatternField } from "../Patterns";
 
 type FeatureItem = {
   title: string;
@@ -51,8 +52,9 @@ function Feature({ title, description, link }: FeatureItem) {
 
 export default function WhyPayjoin(): JSX.Element {
   return (
-    <div id="whypayjoin" className="bg-tertiary w-full">
-      <section className="my-20 flex flex-col items-center gap-24">
+    <div id="whypayjoin" className="bg-tertiary w-full relative flow-root">
+      <PatternField kind="dazzle" />
+      <section className="relative my-20 flex flex-col items-center gap-24">
         <h2 className="text-6xl">Why Payjoin?</h2>
         <div>
           <div className="flex flex-col md:flex-row gap-12 justify-between">
