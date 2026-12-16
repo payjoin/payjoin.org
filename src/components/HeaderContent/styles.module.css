@@ -21,7 +21,7 @@
   text-transform: uppercase;
   padding: 0.15rem 0.45rem;
   border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 0.25rem;
+  border-radius: calc(0.25rem * var(--pj-round));
   white-space: nowrap;
 }
 

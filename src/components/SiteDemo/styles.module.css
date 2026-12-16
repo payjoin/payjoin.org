@@ -15,7 +15,7 @@
   --pjd-sender: theme("colors.primary.DEFAULT");
   --pjd-you: #54c7ec;
   --pjd-payee: #ffffff;
-  --pjd-radius: 0.75rem;
+  --pjd-radius: calc(0.75rem * var(--pj-round));
   /* The loupe, and the drawing seen through it with its colour drained. */
   --pjd-glass: #474548;
   --pjd-glass-line: #b9b6ba;
@@ -153,7 +153,7 @@
   width: 8px;
   border: 2px solid var(--pjd-owner, var(--pjd-glass-line));
   border-right: 0;
-  border-radius: 5px 0 0 5px;
+  border-radius: calc(5px * var(--pj-round)) 0 0 calc(5px * var(--pj-round));
 }
 
 .box,
@@ -354,6 +354,7 @@
   margin: 0 auto;
   border: 2px dashed var(--pjd-line);
   border-radius: 50%;
+  corner-shape: round;
 }
 
 .resting {
@@ -380,6 +381,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
+  corner-shape: round;
   background: none;
   color: inherit;
   cursor: grab;
@@ -474,6 +476,7 @@
 }
 
 .record {
+  --pj-r: var(--pjd-radius);
   padding: 0.75rem;
   border-radius: var(--pjd-radius);
   background: var(--pjd-glass);

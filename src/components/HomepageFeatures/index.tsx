@@ -39,7 +39,7 @@ const FeatureList: FeatureItem[] = [
 
 function Feature({ title, description, link }: FeatureItem) {
   return (
-    <div className="bg-secondary rounded-lg p-4 w-72 flex flex-col justify-between items-start">
+    <div className="pj-squircle bg-secondary rounded-lg p-4 w-72 flex flex-col justify-between items-start">
       <div className="text-left text-xl">
         <Heading as="h3">{title}</Heading>
         <p>{description}</p>

@@ -304,7 +304,7 @@ export function StaticScenes({ scenes }: { scenes: Scene[] }) {
               </figure>
               <figure>
                 <figcaption>What the chain records</figcaption>
-                <div className={styles.record}>
+                <div className={clsx(styles.record, "pj-squircle")}>
                   <Drawing scene={still} view="chain" />
                 </div>
               </figure>

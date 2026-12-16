@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import clsx from "clsx";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import styles from "./styles.module.css";
 
@@ -32,7 +33,7 @@ export default function GuaiGuaiPrize() {
   }, [front, back]);
 
   return (
-    <div className={styles.stage}>
+    <div className={clsx(styles.stage, "pj-squircle")}>
       <div className={styles.rays} aria-hidden="true" />
       <div className={styles.glow} aria-hidden="true" />
       {SPARKLES.map((s, i) => (

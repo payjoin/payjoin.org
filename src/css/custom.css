@@ -64,6 +64,82 @@ textarea {
   font-family: inherit;
 }
 
+/*
+ * Corners. Every rounded box gets a continuous corner (a superellipse, as Apple draws them),
+ * never a circular arc. Every corner radius on the site is written as a multiple of
+ * --pj-round: set it to 0 for square corners everywhere. Circles stay circles.
+ */
+:root {
+  --pj-round: 1;
+  --ifm-global-radius: calc(0.4rem * var(--pj-round));
+  --ifm-breadcrumb-border-radius: calc(1.5rem * var(--pj-round));
+  /* A superellipse |x|^4 + |y|^4 = 1, the curve corner-shape: squircle draws. */
+  --pj-squircle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M100 50 100 34 100 28 99 23 98 19 97 16 96 13 94 10 92 8 90 6 87 4 84 3 81 2 77 1 72 0 66 0 50 0 34 0 28 0 23 1 19 2 16 3 13 4 10 6 8 8 6 10 4 13 3 16 2 19 1 23 0 28 0 34 0 50 0 66 0 72 1 77 2 81 3 84 4 87 6 90 8 92 10 94 13 96 16 97 19 98 23 99 28 100 34 100 50 100 66 100 72 100 77 99 81 98 84 97 87 96 90 94 92 92 94 90 96 87 97 84 98 81 99 77 100 72 100 66z'/%3E%3C/svg%3E");
+}
+
+*,
+::before,
+::after {
+  corner-shape: squircle;
+}
+
+/* Circles stay circles. */
+.rounded-full,
+.avatar__photo,
+[class*="backToTopButton_"],
+[class*="toggleButton_"],
+[class*="tagWithCount_"]::after {
+  corner-shape: round;
+}
+
+.menu__link,
+.menu__caret,
+.menu__list-item-collapsible,
+.dropdown__link {
+  border-radius: calc(0.25rem * var(--pj-round));
+}
+
+.navbar__search-input {
+  border-radius: calc(2rem * var(--pj-round));
+}
+
+.pills__item {
+  border-radius: calc(0.5rem * var(--pj-round));
+}
+
+kbd {
+  border-radius: calc(0.2rem * var(--pj-round));
+}
+
+/*
+ * Browsers without corner-shape would draw circular arcs, so the filled boxes that carry the
+ * look (buttons, cards, the demo's records) are cut to the superellipse with a mask instead:
+ * one corner image in each corner and two bands for the rest. A mask would also cut away a
+ * border or shadow, so boxes with those keep the circular radius there, and a masked box draws
+ * its focus ring inside its edge. --pj-r is the box's radius.
+ */
+@supports not (corner-shape: squircle) {
+  .pj-squircle {
+    /* The mask draws the corner; a radius under it would cut inside the curve. */
+    border-radius: 0 !important;
+    mask:
+      var(--pj-squircle) left top / calc(2 * var(--pj-r)) calc(2 * var(--pj-r)) no-repeat,
+      var(--pj-squircle) right top / calc(2 * var(--pj-r)) calc(2 * var(--pj-r)) no-repeat,
+      var(--pj-squircle) left bottom / calc(2 * var(--pj-r)) calc(2 * var(--pj-r)) no-repeat,
+      var(--pj-squircle) right bottom / calc(2 * var(--pj-r)) calc(2 * var(--pj-r)) no-repeat,
+      linear-gradient(#000 0 0) center / calc(100% - 2 * var(--pj-r)) 100% no-repeat,
+      linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--pj-r)) no-repeat;
+  }
+
+  .pj-squircle:focus-visible {
+    outline-offset: -4px;
+  }
+}
+
+.rounded-lg.pj-squircle {
+  --pj-r: calc(0.5rem * var(--pj-round));
+}
+
 [data-theme="dark"] {
   --ifm-color-primary: #f75394;
   --ifm-color-primary-dark: #f63382;

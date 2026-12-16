@@ -15,13 +15,12 @@ function openDemo(event: MouseEvent<HTMLAnchorElement>) {
   window.dispatchEvent(new Event(OPEN_DEMO_EVENT));
 }
 
-// Button component remains unchanged
 export function Button({ children, variant }) {
   return (
     <button
       className={`text-xl text-white px-12 py-4 rounded-lg cursor-pointer transition-all w-80 ${
         variant === "primary"
-          ? "bg-primary  hover:bg-pink-500 border-none"
+          ? "pj-squircle bg-primary  hover:bg-pink-500 border-none"
           : "border-solid bg-secondary border-white hover:border-pink-200 hover:text-pink-200"
       } `}
     >
@@ -69,7 +68,7 @@ export default function HeaderContent() {
           <a
             href={`#${DEMO_ID}`}
             onClick={openDemo}
-            className="inline-flex items-center justify-center box-border text-xl text-white hover:text-white px-12 py-4 rounded-lg transition-all w-80 bg-primary hover:bg-pink-500 no-underline hover:no-underline"
+            className="inline-flex items-center justify-center box-border text-xl text-white hover:text-white px-12 py-4 rounded-lg pj-squircle transition-all w-80 bg-primary hover:bg-pink-500 no-underline hover:no-underline"
           >
             Try a Payjoin
           </a>

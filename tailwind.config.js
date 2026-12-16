@@ -10,6 +10,9 @@ module.exports = {
   content: ["./src/**/*.{jsx,tsx,html,md,mdx}"],
   theme: {
     extend: {
+      borderRadius: {
+        lg: "calc(0.5rem * var(--pj-round))",
+      },
       colors: {
         transparent: "transparent",
         current: "currentColor",
