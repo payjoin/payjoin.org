@@ -61,7 +61,7 @@ export default function HeaderContent() {
             Send as you receive. Reveal less.
           </h2>
           <p className="text-xl max-w-2xl px-4 mb-0">
-            A payjoin is a transaction the sender and receiver cooperate on, so the receiver can add its own coins and destinations.
+            A payjoin is a transaction the sender and receiver cooperate on, so the receiver can add their own coins and destinations.
           </p>
         </div>
         <div className="flex gap-4 flex-col sm:flex-row mt-8">
