@@ -18,7 +18,7 @@ const FeatureList: FeatureItem[] = [
     link: "/docs/why-payjoin/privacy"
   },
   {
-    title: "Scale Bitcoin, lower fees",
+    title: "Batch transfers, lower fees",
     description: (
       <>
        Payjoin can settle many transactions at once, allowing higher throughput, time savings, and lower fees

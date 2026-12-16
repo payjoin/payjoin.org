@@ -7,7 +7,7 @@ export default function ThankYou(): JSX.Element {
         <div className="col col--8 col--offset-2" style={{ textAlign: "center" }}>
           <h1>Thank you for your donation!</h1>
           <p style={{ fontSize: "1.2rem", color: "#aaa" }}>
-            Your support helps us build private, scalable payments for Bitcoin.
+            Your support helps us make transactions more private and scalable.
           </p>
           <p>
             Questions about your donation?{" "}

@@ -2,7 +2,7 @@
 sidebar_position: 2
 title: Scaling & Fees
 ---
-# How Does Payjoin Scale Bitcoin?
+# How Does Payjoin Scale? {#how-does-payjoin-scale-bitcoin}
 The Bitcoin blockchain is limited by block size. Approximately every ten minutes a new block is added to the chain. New blocks are limited to around 2MB of data on [average](https://bitcoin.stackexchange.com/a/116350).
 
 The simplest way to scale any database is batching, which is exactly what Payjoin does.

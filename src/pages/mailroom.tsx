@@ -246,7 +246,7 @@ export default function Mailroom(): JSX.Element {
           <h1>Run Payjoin Infrastructure</h1>
           <p>
             Deploy lightweight, zero-custody infrastructure that strengthens
-            Bitcoin privacy for everyone
+            privacy for everyone
           </p>
         </div>
 
