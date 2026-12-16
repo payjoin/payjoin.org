@@ -36,9 +36,10 @@
 }
 
 /*
- * Instrument Sans has no ₿, so it comes from IBM Plex Sans at the same weight, scaled to
- * Instrument's cap height (720 vs 698 units), instead of from whatever face the system picks.
- * The file is only fetched on pages that show a ₿.
+ * Characters Instrument Sans lacks, so they don't come from whatever face the system picks:
+ * ₿, ≈ and ฿ from IBM Plex Sans at the same weight, "✦", and the mathematical italic letters
+ * of formulas drawn as Instrument's own italic. The face is scaled to Instrument's cap height
+ * (720 vs Plex's 698 units). The file is only fetched on pages that use one of them.
  */
 @font-face {
   font-family: "Payjoin Bitcoin Sign";
@@ -46,7 +47,7 @@
   font-weight: 400 700;
   font-display: swap;
   size-adjust: 103.15%;
-  unicode-range: U+20BF;
+  unicode-range: U+0E3F, U+20BF, U+210E, U+2248, U+2726, U+1D44E-1D467;
   src: /* webpackIgnore: true */ url("/fonts/bitcoin-sign.woff2") format("woff2");
 }
 
