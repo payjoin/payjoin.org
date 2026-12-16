@@ -38,3 +38,18 @@
   background-color: #46192b;
   background-image: url("/img/patterns/rosette.webp");
 }
+
+.braid {
+  background-color: #2a1520;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: left center;
+}
+
+.divider {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 56px;
+  flex: none;
+}
