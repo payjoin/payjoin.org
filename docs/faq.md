@@ -7,7 +7,7 @@ title: FAQ
 
 ---
 
-## Does Payjoin require changes to Bitcoin?
+## Does Payjoin need a consensus change? {#does-payjoin-require-changes-to-bitcoin}
 
 No. Payjoin was designed with ease of adoption in mind, and requiring consensus changes would be slow and difficult. Payjoin works as a protocol on top of Bitcoin.
 
