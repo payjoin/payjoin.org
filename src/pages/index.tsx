@@ -5,10 +5,12 @@ import HeaderContent from "../components/HeaderContent";
 import SiteDemo from "../components/SiteDemo";
 import Testimonials from "../components/Testimonials";
 import { LearnMore } from "../components/LearnMore";
+import { PatternField, usePatterns } from "../components/Patterns";
 import styles from "./index.module.css";
 
 export default function Home(): JSX.Element {
   const { siteConfig } = useDocusaurusContext();
+  usePatterns();
   return (
     <Layout
       title={siteConfig.title}
@@ -16,7 +18,10 @@ export default function Home(): JSX.Element {
     >
       <main className={`text-center bg-secondary ${styles.home}`}>
         <div className="flex flex-col items-center max-sm:gap-20">
-          <HeaderContent />
+          <div className={styles.ground}>
+            <PatternField kind="rosette" />
+            <HeaderContent />
+          </div>
           <WhyPayjoin />
           <Testimonials />
           <SiteDemo />

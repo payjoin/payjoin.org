@@ -34,3 +34,19 @@
   --ifm-link-hover-color: #f75394;
   --ifm-blockquote-color: #ebedf0;
 }
+
+/*
+ * Holds a pattern field behind the hero. It lays the hero out the way the page's column does,
+ * and as a flex container it keeps the hero's margins inside, so the field covers them too.
+ */
+.ground {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.ground > div:not([data-pattern]) {
+  position: relative;
+}
