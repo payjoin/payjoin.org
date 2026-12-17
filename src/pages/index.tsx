@@ -5,13 +5,12 @@ import HeaderContent from "../components/HeaderContent";
 import SiteDemo from "../components/SiteDemo";
 import Testimonials from "../components/Testimonials";
 import { LearnMore } from "../components/LearnMore";
-import { Divider, PatternField, useDividers, usePatterns } from "../components/Patterns";
+import { PatternField, usePatterns } from "../components/Patterns";
 import styles from "./index.module.css";
 
 export default function Home(): JSX.Element {
   const { siteConfig } = useDocusaurusContext();
   usePatterns();
-  const dividers = useDividers();
   return (
     <Layout
       title={siteConfig.title}
@@ -23,13 +22,9 @@ export default function Home(): JSX.Element {
             <PatternField kind="rosette" />
             <HeaderContent />
           </div>
-          {dividers && <Divider />}
           <WhyPayjoin />
-          {dividers && <Divider />}
           <Testimonials />
-          {dividers && <Divider />}
           <SiteDemo />
-          {dividers && <Divider />}
           <LearnMore />
         </div>
      </main>
