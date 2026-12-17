@@ -52,14 +52,13 @@ export default function HeaderContent() {
       <div className="flex flex-col gap-4 justify-center items-center">
         <img
           src="/svg/monad.svg"
-          alt="Monad Logo"
+          alt="Payjoin"
           className="w-24 text-primary"
         />
-        <h1 className="text-6xl">Payjoin</h1>
         <div className="flex flex-col items-center text-center">
-          <h2 className="text-2xl mb-2">
+          <h1 className="text-4xl sm:text-5xl mb-4 px-4">
             Make one transaction do the work of two.
-          </h2>
+          </h1>
           <p className="text-xl max-w-2xl px-4 mb-0">
             When sender and receiver cooperate on a transaction, the receiver can add its own coins and outgoing transfers. Both keep full records, and external observers can no longer assume every input is the sender's.
           </p>
