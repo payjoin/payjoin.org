@@ -5,19 +5,21 @@
  * distance the pointer travels and the page scrolls drifts the lines, and once the visitor
  * stops, the motion eases out and the loop sleeps. Only travel drives them, never where the
  * pointer is: the governor would let a position-driven layer trail the pointer for many seconds
- * after it stopped.
+ * after it stopped. The rosettes' centres close in as the hero scrolls away, but they only
+ * move towards that position by an amount set by the travel, so they too stop with the input.
  *
  * Moving line patterns can provoke seizures in people with photosensitive epilepsy, so every
  * field is held inside these limits, from WCAG 2.2 SC 2.3.1 and ITU-R BT.1702-3 Annex 1:
  *  - A pattern that fills its field keeps the luminance of its lines within SOFT of the ground,
- *    a quarter of the 0.10 at which WCAG counts a change as a flash and ITU counts a pattern as
+ *    half the 0.10 at which WCAG counts a change as a flash and ITU counts a pattern as
  *    harmful. At that contrast no pixel can flash however fast the lines move.
  *  - Full-contrast lines only cover small areas: the braided divider.
  *  - A governor caps how often lines cross any one pixel (all layers together) at a rate set per
  *    field: well under WCAG's three a second where the lines are at full contrast, and faster in
  *    the low-contrast fields, where it only bounds how far the lines run after the input.
  *  - The drift driven by travel only ever runs one way. Gratings that drift are far less
- *    provocative than ones that vibrate or reverse.
+ *    provocative than ones that vibrate or reverse. The centres follow the scroll position both
+ *    ways, under the same governor.
  *  - prefers-reduced-motion leaves a still frame.
  */
 
@@ -35,15 +37,15 @@ const lin = (h: string): Lin => [1, 3, 5].map((i) => s2l(parseInt(h.substr(i, 2)
 const lumY = (l: Lin) => 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
 
 /** Largest luminance difference between the lines and the ground of a pattern that fills its field. */
-const SOFT = 0.025;
+const SOFT = 0.05;
 /** Line crossings per second at any pixel, all layers summed: full-contrast lines, then the low-contrast fields. */
-const FMAX = { loud: 2, soft: 6 };
+const FMAX = { loud: 2, soft: 10 };
 /**
  * Most the targets may run ahead of the drawn state, in line crossings at one pixel. With FMAX
  * it bounds how long the lines keep easing after the visitor stops: the loop sleeps within
  * about three seconds.
  */
-const LAG = { loud: 1.5, soft: 4 };
+const LAG = { loud: 1.5, soft: 8 };
 /** Input low-pass time constant, in seconds. */
 const TAU = 0.35;
 /**
@@ -54,10 +56,10 @@ const DEADLINE = 4.5;
 /** Most device pixels drawn per CSS pixel. */
 const DPR_CAP = 2;
 
-// Ground, sender lines, receiver lines. Each ground matches the CSS background of the section the
-// field sits in, so the canvas fading in over the still image shows no edge.
+// Ground, sender lines, receiver lines. Each ground matches the field's CSS background
+// (styles.module.css), so the canvas fading in over the still image shows no edge.
 const PALETTE: Record<number, Lin[]> = {
-  0: [lin(HEX.burg), lin(HEX.pink), lin(HEX.bone)],
+  0: [lin(HEX.ink), lin(HEX.pink), lin(HEX.bone)],
   1: [lin(HEX.ink), lin(HEX.pink), lin(HEX.bone)],
 };
 // Sender and receiver alpha where the area is small enough for full contrast.
@@ -110,8 +112,12 @@ void main(){
   o=vec4(toS(resolve()),1.);
 }`;
 
-/** Visitor input for one frame: pointer travel plus scroll travel since the last frame, in CSS px. */
-export type Input = { travel: number };
+/**
+ * Visitor input for one frame: pointer travel plus scroll travel since the last frame, in CSS px,
+ * and how far the field has scrolled up out of view, from 0 (top in place) to 1 (gone). Without
+ * `prog` the field's own position is used.
+ */
+export type Input = { travel: number; prog?: number };
 
 type Field = {
   el: HTMLElement;
@@ -137,41 +143,55 @@ type Field = {
   lag: number;
 };
 
-const PARAMS: Record<number, number> = { 0: 6, 1: 2 };
+// Rosette: the two turns, and how far the centres have closed in (0 apart, 1 closest).
+// Braid: the two phases.
+const PARAMS: Record<number, number> = { 0: 3, 1: 2 };
 // Parameters driven by accumulated travel. The governor pulls these back when they run too far
 // ahead; the rest follow from the field's size.
-const MONO: Record<number, number[]> = { 0: [1, 1, 0, 0, 0, 0], 1: [1, 1] };
+const MONO: Record<number, number[]> = { 0: [1, 1, 1], 1: [1, 1] };
 /** The state drawn for the still frame (and the first frame before any input). */
 const STILL_ACC: Record<number, number[]> = {
-  0: [1.1, -0.8, 0, 0, 0, 0],
+  0: [1.1, -0.8, 0],
   1: [1.2, -1.2],
 };
+/**
+ * Each rosette centre's distance from the middle of the field, as a share of its width, when
+ * apart and how much of that closes as the hero scrolls away. The ring sets overlap everywhere;
+ * where the centres are close the fringes between them grow wide.
+ */
+const SEP = { apart: 0.17, close: 0.12 };
+/** Share of the field's height scrolled away at which the centres are closest. */
+const CLOSE_AT = 0.6;
 const STILL_INPUT: Input = { travel: 0 };
 const loud = (mode: number) => mode in LOUD;
 
-function sensitivity(mode: number, H: number) {
+function sensitivity(mode: number, W: number, H: number) {
   if (mode === 0) {
-    // 55 * (1 + 0.45 * 0.7) px per radian of turn.
-    return { K: [[72.3, 0, 3.7, 3.7, 0, 0], [0, 72.3, 0, 0, 4.1, 4.1]], pitch: [5, 5] };
+    // 55 * (1 + 0.45 * 0.7) px per radian of turn. A centre moved 1 px moves the rings up to
+    // 1 + 55 * (9 + 0.45 * 5) / 260 px (most near the centre, where the petals swing), and closing
+    // in fully moves each centre SEP.close * W.
+    const c = 3.7 * SEP.close * W;
+    return { K: [[72.3, 0, c], [0, 72.3, c]], pitch: [5, 5] };
   }
   return { K: [[0.32 * H, 0], [0, 0.32 * H]], pitch: [4, 4] };
 }
 
 function targets(f: Field, I: Input) {
-  const { t, acc: a, W, H } = f;
+  const { t, acc: a, H } = f;
   const d = I.travel;
   if (f.mode === 0) {
     // The two rosettes turn in opposite directions with travel; their fringes move where the
     // ring sets overlap, between the centres.
-    a[0] += d * 0.006;
-    a[1] -= d * 0.0045;
+    a[0] += d * 0.008;
+    a[1] -= d * 0.006;
+    // The centres close in towards where the scroll position puts them, at most a little faster
+    // than scrolling there would, so pointer travel can finish a move the governor held back.
+    const goal = Math.min(1, Math.max(0, (I.prog ?? 0) / CLOSE_AT));
+    const most = (2 * d) / (CLOSE_AT * Math.max(H, 1));
+    a[2] += Math.max(-most, Math.min(most, goal - a[2]));
     t[0] = a[0];
     t[1] = a[1];
-    const sep = Math.min(0.2 * W, 0.6 * H);
-    t[2] = W / 2 - sep;
-    t[3] = H / 2;
-    t[4] = W / 2 + sep;
-    t[5] = H / 2;
+    t[2] = a[2];
   } else {
     a[0] += d * 0.006;
     a[1] -= d * 0.006;
@@ -255,7 +275,7 @@ function makeField(el: HTMLElement, canvas = document.createElement("canvas")): 
   return {
     el, canvas, gl, u, mode,
     s: new Array(n).fill(0), t: new Array(n).fill(0), acc: STILL_ACC[mode].slice(),
-    k: sensitivity(mode, 1), W: 0, H: 0, dpr: 0, visible: true, resizing: false, lost: false, rate: 0, peakRate: 0, lag: 0,
+    k: sensitivity(mode, 1, 1), W: 0, H: 0, dpr: 0, visible: true, resizing: false, lost: false, rate: 0, peakRate: 0, lag: 0,
   };
 }
 
@@ -270,7 +290,7 @@ function layout(f: Field, W = f.el.clientWidth, H = f.el.clientHeight, dpr = dpr
   f.dpr = dpr;
   f.canvas.width = Math.round(W * dpr);
   f.canvas.height = Math.round(H * dpr);
-  f.k = sensitivity(f.mode, H);
+  f.k = sensitivity(f.mode, W, H);
   if (first) {
     targets(f, STILL_INPUT);
     f.s = f.t.slice();
@@ -285,13 +305,22 @@ function layout(f: Field, W = f.el.clientWidth, H = f.el.clientHeight, dpr = dpr
   return true;
 }
 
+/** How far the field has scrolled up out of view: 0 while its top is in place, 1 once it is gone. */
+function progOf(f: Field) {
+  const r = f.el.getBoundingClientRect();
+  return Math.min(1, Math.max(0, -r.top / Math.max(r.height, 1)));
+}
+
 function draw(f: Field) {
   const { gl, u } = f;
   gl.viewport(0, 0, f.canvas.width, f.canvas.height);
   gl.uniform2f(u.uRes, f.W, f.H);
   gl.uniform1f(u.uDpr, f.dpr);
   const s = new Float32Array(6);
-  s.set(f.s);
+  if (f.mode === 0) {
+    const half = f.W * (SEP.apart - SEP.close * f.s[2]);
+    s.set([f.s[0], f.s[1], f.W / 2 - half, f.H / 2, f.W / 2 + half, f.H / 2]);
+  } else s.set(f.s);
   gl.uniform1fv(u.uS, s);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
@@ -357,7 +386,7 @@ export function start(
         drop(f);
         continue;
       }
-      targets(f, { travel: d });
+      targets(f, { travel: d, prog: progOf(f) });
       govern(f, dt);
       draw(f);
       // A lag of 0.01 line crossings is a twentieth of a pixel or less: nothing visible is left.
@@ -465,7 +494,7 @@ export function start(
     step(dt, input) {
       for (const f of fields) {
         layout(f);
-        targets(f, { travel: 0, ...input });
+        targets(f, { travel: 0, prog: progOf(f), ...input });
         govern(f, dt);
         draw(f);
       }
