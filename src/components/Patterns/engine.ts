@@ -75,11 +75,17 @@ uniform float uS[6];
 uniform vec3 uG,uC1,uC2;uniform vec2 uA;
 out vec4 o;
 const float PI=3.14159265;
-vec3 accC;float accW;float maxW;vec3 gnd;
-// Lines are laid like opaque ink over the ground, not added like light, so where layers cross
-// the result is no brighter than the strongest of them.
-void add(float w,vec3 c){accC+=w*(c-gnd);accW+=w;maxW=max(maxW,w);}
-vec3 resolve(){return accW>1e-5?gnd+accC/accW*maxW:gnd;}
+vec3 accC;float accW;float maxW;float maxL;vec3 gnd;
+const vec3 LUM=vec3(.2126,.7152,.0722);
+// Lines are laid like opaque ink over the ground, not added like light: where layers cross, the
+// colour is their weighted mix and its luminance difference from the ground is that of the
+// strongest layer alone, so each layer's own limit also bounds every crossing.
+void add(float w,vec3 c){accC+=w*(c-gnd);accW+=w;maxW=max(maxW,w);maxL=max(maxL,w*abs(dot(c-gnd,LUM)));}
+vec3 resolve(){
+  if(accW<=1e-5)return gnd;
+  vec3 d=accC/accW;float y=abs(dot(d,LUM));
+  return gnd+d*(y>1e-6?maxL/y:maxW);
+}
 vec3 toS(vec3 l){return mix(l*12.92,1.055*pow(max(l,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,l));}
 // Coverage of lines of width w every pitch px along phase phi, antialiased over aa px. Lines
 // finer than about two device pixels fade to their mean, so they cannot alias against the
@@ -97,7 +103,7 @@ float rosette(vec2 p,vec2 c,float k,float k2,float A,float psi){
 }
 void main(){
   vec2 p=vec2(gl_FragCoord.x,uRes.y*uDpr-gl_FragCoord.y)/uDpr;
-  accC=vec3(0.);accW=0.;maxW=0.;gnd=uG;
+  accC=vec3(0.);accW=0.;maxW=0.;maxL=0.;gnd=uG;
   if(uMode==0){
     add(cov(rosette(p,vec2(uS[2],uS[3]),9.,5.,55.,uS[0]),5.,1.5)*uA.x,uC1);
     add(cov(rosette(p,vec2(uS[4],uS[5]),10.,7.,55.,uS[1]),5.,1.5)*uA.y,uC2);
