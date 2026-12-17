@@ -1,46 +1,56 @@
 import Heading from "@theme/Heading";
 
 type FeatureItem = {
+  audience: string;
   title: string;
-  Svg?: React.ComponentType<React.ComponentProps<"svg">>;
   description: JSX.Element;
   link: string;
 };
 
 const FeatureList: FeatureItem[] = [
   {
-    title: "Break the common-input assumption",
+    audience: "For exchanges and custodians",
+    title: "Fund withdrawals from incoming deposits",
     description: (
       <>
-       Chain analysis assumes every input to a transaction belongs to the sender. Payjoin transactions break that assumption
+        When a depositor's wallet supports Payjoin, you can fund withdrawals in the same transaction that brings the
+        deposit in. That saves a transaction, and the deposit never becomes a separate coin you pay to spend later.
+      </>
+    ),
+    link: "/docs/how-payjoin-saves"
+  },
+  {
+    audience: "For wallets",
+    title: "Add Payjoin with one library",
+    description: (
+      <>
+        Payjoin Dev Kit is an open-source library a wallet uses to send and receive Payjoin. The receiver hosts no
+        public endpoint: a directory and relay carry the messages end-to-end encrypted, so neither side has to be
+        online at once. If the other side doesn't support Payjoin, the transfer goes through as an ordinary
+        transaction.
+      </>
+    ),
+    link: "https://payjoindevkit.org"
+  },
+  {
+    audience: "For everyone on the chain",
+    title: "Break the link Satoshi called unavoidable",
+    description: (
+      <>
+        Section 10 of the <a href="https://bitcoin.org/bitcoin.pdf">whitepaper</a> says multi-input transactions
+        "necessarily reveal that their inputs were owned by the same owner." A payjoin doesn't: the receiver's coins
+        sit beside the sender's, and each party keeps a full record of its own side.
       </>
     ),
     link: "/docs/why-payjoin/privacy"
   },
-  {
-    title: "Batch transfers, lower fees",
-    description: (
-      <>
-       Payjoin can settle many transactions at once, allowing higher throughput, time savings, and lower fees
-      </>
-    ),
-    link: "/docs/why-payjoin/scaling"
-  },
-  {
-    title: "Augment Lightning",
-    description: (
-      <>
-        Payjoin lets a Lightning node open channels in the same transaction that funds it, saving a transaction and its fee
-      </>
-    ),
-    link: "/docs/why-payjoin/lightning"
-  },
 ];
 
-function Feature({ title, description, link }: FeatureItem) {
+function Feature({ audience, title, description, link }: FeatureItem) {
   return (
     <div className="pj-squircle bg-secondary rounded-lg p-4 w-72 flex flex-col justify-between items-start">
       <div className="text-left text-xl">
+        <p className="text-sm font-semibold text-primary mb-2">{audience}</p>
         <Heading as="h3">{title}</Heading>
         <p>{description}</p>
       </div>
