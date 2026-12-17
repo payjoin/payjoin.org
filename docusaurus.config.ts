@@ -5,7 +5,7 @@ import tailwindPlugin from "./plugins/tailwind-config.cjs";
 
 const config: Config = {
   title: "Payjoin",
-  tagline: "Send as you receive. Reveal less.",
+  tagline: "Make one transaction do the work of two.",
   favicon: "img/monad.png",
 
   // Set the production url of your site here

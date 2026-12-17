@@ -14,7 +14,7 @@ export default function Home(): JSX.Element {
   return (
     <Layout
       title={siteConfig.title}
-      description="Send as you receive. Reveal less."
+      description="Make one transaction do the work of two. When sender and receiver cooperate on a transaction, the receiver can add its own coins and outgoing transfers."
     >
       <main className={`text-center bg-secondary ${styles.home}`}>
         <div className="flex flex-col items-center max-sm:gap-20">
