@@ -1,46 +1,54 @@
 import Heading from "@theme/Heading";
 
 type FeatureItem = {
+  audience: string;
   title: string;
-  Svg?: React.ComponentType<React.ComponentProps<"svg">>;
   description: JSX.Element;
   link: string;
 };
 
 const FeatureList: FeatureItem[] = [
   {
-    title: "Break the common-input assumption",
+    audience: "For exchanges and custodians",
+    title: "Fund withdrawals from incoming deposits",
     description: (
       <>
-       Chain analysis assumes every input to a transaction belongs to the sender. Payjoin transactions break that assumption
+        When a customer deposits from a wallet that supports Payjoin, your pending withdrawals can go out in that
+        same transaction. One transaction batches the work of a deposit and payouts.
+      </>
+    ),
+    link: "/docs/how-payjoin-saves"
+  },
+  {
+    audience: "For wallets",
+    title: "Consolidate coins as you receive",
+    description: (
+      <>
+        Payjoin lets users consolidate their coins automatically while they receive, with no server to run. They keep
+        the send and receive flow they know, and get Payjoin whenever the other wallet supports it.
+      </>
+    ),
+    link: "https://payjoindevkit.org"
+  },
+  {
+    audience: "For everyone",
+    title: "What the whitepaper called unavoidable",
+    description: (
+      <>
+        Section 10 of the <a href="https://bitcoin.org/bitcoin.pdf">whitepaper</a> calls some linking "unavoidable"
+        when a transaction spends several inputs. Payjoin can spend the receiver's coins as inputs too, and so weakens
+        that linking assumption for everyone.
       </>
     ),
     link: "/docs/why-payjoin/privacy"
   },
-  {
-    title: "Scale Bitcoin, lower fees",
-    description: (
-      <>
-       Payjoin can settle many transactions at once, allowing higher throughput, time savings, and lower fees
-      </>
-    ),
-    link: "/docs/why-payjoin/scaling"
-  },
-  {
-    title: "Augment Lightning",
-    description: (
-      <>
-        Payjoin lets a Lightning node open channels in the same transaction that funds it, saving a transaction and its fee
-      </>
-    ),
-    link: "/docs/why-payjoin/lightning"
-  },
 ];
 
-function Feature({ title, description, link }: FeatureItem) {
+function Feature({ audience, title, description, link }: FeatureItem) {
   return (
     <div className="pj-squircle bg-secondary rounded-lg p-4 w-72 flex flex-col justify-between items-start">
       <div className="text-left text-xl">
+        <p className="text-sm font-semibold text-primary mb-2">{audience}</p>
         <Heading as="h3">{title}</Heading>
         <p>{description}</p>
       </div>

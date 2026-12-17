@@ -41,7 +41,12 @@ export const CAVEAT =
   "These illustrations show one assumed reading, not a universal chain-analysis algorithm.";
 
 export const number = (sat: number) => sat.toLocaleString("en-US");
-export const sats = (sat: number) => `${number(sat)} sat`;
+/** An amount in base units, written as BIP 177 does: ₿100,000 is 100,000 sats, not 100,000 BTC. */
+export const sats = (sat: number) => `₿${number(sat)}`;
+/** Any amount `sats` wrote, so text that contains one can be given its spoken form. */
+export const AMOUNT = /(₿\d+(?:,\d{3})*)/;
+/** An amount `sats` wrote, as a screen reader should say it. Read aloud, ₿100,000 sounds like 100,000 BTC. */
+export const spoken = (amount: string) => `${amount.slice(1)} sats`;
 
 type Drawn = { valueSat: number; party: string };
 

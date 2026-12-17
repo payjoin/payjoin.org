@@ -197,11 +197,19 @@ const read = (page) =>
       const section = ${SECTION};
       const named = section.querySelector('[data-layer="named"]');
       const chain = section.querySelector('[data-layer="chain"]');
-      const amounts = (layer) => layer ? [...layer.querySelectorAll("[data-coin] b")].map((b) => b.textContent) : null;
-      const live = [...section.querySelectorAll("[aria-live]")].map((p) => p.textContent.trim());
+      const amounts = (layer) => layer ? [...layer.querySelectorAll("[data-coin] b")].map((b) => b.querySelector("[aria-hidden]").textContent) : null;
+      // The text assistive technology gets: everything but what is hidden from it.
+      const spoken = (node) => {
+        const copy = node.cloneNode(true);
+        copy.querySelectorAll('[aria-hidden="true"], noscript, style').forEach((hidden) => hidden.remove());
+        return copy.textContent.trim();
+      };
+      const live = [...section.querySelectorAll("[aria-live]")].map(spoken);
       const loupe = ${LOUPE};
       return {
         amounts: amounts(named),
+        spokenAmounts: [...named.querySelectorAll("[data-coin] b")].map(spoken),
+        spokenSection: [...section.querySelectorAll(":scope > *")].map(spoken).join(" "),
         chainAmounts: amounts(chain),
         brackets: named.querySelectorAll('[class*="group"]').length,
         chainBrackets: chain ? chain.querySelectorAll('[class*="group"]').length : null,
@@ -334,7 +342,26 @@ async function checkWidth(width) {
   await bringDemoIntoView(page);
   let now = await read(page);
   assert.equal(now.height, stillHeight, "the section changed height when the live demo loaded");
-  assert.deepEqual(now.amounts, ["80,000 sat", "200,000 sat", "100,000 sat", "179,583 sat"]);
+  assert.deepEqual(now.amounts, ["₿80,000", "₿200,000", "₿100,000", "₿179,583"]);
+  // Read aloud, ₿100,000 sounds like 100,000 BTC, so assistive technology gets sats instead.
+  assert.deepEqual(now.spokenAmounts, ["80,000 sats", "200,000 sats", "100,000 sats", "179,583 sats"]);
+  assert.doesNotMatch(now.spokenSection, /₿/);
+  assert.match(now.spokenSection, /Someone is sending you 100,000 sats\./);
+  assert.match(now.spokenSection, /Fee 417 sats/);
+  assert.equal(
+    await evaluate(page, `${ITEM}.getAttribute("aria-label")`),
+    "Your coin, 350,000 sats. Add it to the transaction.",
+  );
+  // The same, as the browser's accessibility tree has it.
+  await page.cdp("Accessibility.enable");
+  const { nodes } = await page.cdp("Accessibility.getFullAXTree");
+  const exposed = nodes.filter((node) => !node.ignored).map((node) => node.name?.value || "");
+  for (const amount of ["80,000 sats", "200,000 sats", "100,000 sats", "179,583 sats", "417 sats"]) {
+    assert.ok(exposed.includes(amount), `assistive technology does not get ${amount}`);
+  }
+  assert.ok(exposed.includes("Your coin, 350,000 sats. Add it to the transaction."));
+  assert.deepEqual(exposed.filter((name) => name.includes("₿")), [], "assistive technology gets the ₿ symbol");
+  await page.cdp("Accessibility.disable");
   assert.equal(now.brackets, 1);
   assert.equal(now.loupeOut, "false");
   assert.match(now.reading, /Here that is right\.$/);
@@ -364,7 +391,7 @@ async function checkWidth(width) {
   const target = await centre(page, `${SECTION}.querySelector('[data-layer="named"]')`);
   await drag(page, await centre(page, ITEM), target);
   now = await read(page);
-  assert.deepEqual(now.amounts, ["80,000 sat", "200,000 sat", "350,000 sat", "450,000 sat", "179,515 sat"]);
+  assert.deepEqual(now.amounts, ["₿80,000", "₿200,000", "₿350,000", "₿450,000", "₿179,515"]);
   assert.equal(now.brackets, 2, "the bracket did not split");
   assert.match(now.reading, /that amount is not in the transaction\.$/);
   heights.push(now.height);
@@ -406,10 +433,11 @@ async function checkWidth(width) {
   await press(page, "Enter");
   now = await read(page);
   assert.deepEqual(now.amounts, [
-    "80,000 sat", "200,000 sat", "350,000 sat", "209,969 sat", "179,515 sat", "240,000 sat",
+    "₿80,000", "₿200,000", "₿350,000", "₿209,969", "₿179,515", "₿240,000",
   ]);
   assert.equal(now.focus, "Start over");
-  assert.match(now.reading, /in one transaction instead of two\.$/);
+  assert.match(now.reading, /you sent your supplier 240,000 sats, in one transaction instead of two\.$/);
+  assert.doesNotMatch(now.spokenSection, /₿/);
   heights.push(now.height);
   await shoot(page, "3");
   await click(page, await centre(page, LOUPE));
@@ -472,11 +500,11 @@ async function checkReducedMotion() {
   const settled = await evaluate(
     page,
     `new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done({
-      amounts: [...${SECTION}.querySelectorAll('[data-layer="named"] [data-coin] b')].map((b) => b.textContent),
+      amounts: [...${SECTION}.querySelectorAll('[data-layer="named"] [data-coin] b')].map((b) => b.querySelector("[aria-hidden]").textContent),
       animations: document.getAnimations().filter((animation) => ${SECTION}.contains(animation.effect?.target)).length,
     }))))`,
   );
-  assert.deepEqual(settled.amounts, ["80,000 sat", "200,000 sat", "350,000 sat", "450,000 sat", "179,515 sat"]);
+  assert.deepEqual(settled.amounts, ["₿80,000", "₿200,000", "₿350,000", "₿450,000", "₿179,515"]);
   assert.equal(settled.animations, 0, "something animates under reduced motion");
   await evaluate(page, `${LOUPE}.click()`);
   await sleep(100);
@@ -539,7 +567,7 @@ async function checkSlowLoad() {
     await sleep(900);
     const now = await read(page);
     if (pressed) {
-      assert.deepEqual(now.amounts, ["80,000 sat", "200,000 sat", "350,000 sat", "450,000 sat", "179,515 sat"]);
+      assert.deepEqual(now.amounts, ["₿80,000", "₿200,000", "₿350,000", "₿450,000", "₿179,515"]);
       assert.match(now.focus, /supplier.*Add it to the transaction\.$/, "focus did not follow the coin in");
     } else {
       assert.equal(now.amounts.length, 4);
