@@ -13,19 +13,15 @@
  *  - A pattern that fills its field keeps the luminance of its lines within SOFT of the ground,
  *    half the 0.10 at which WCAG counts a change as a flash and ITU counts a pattern as
  *    harmful. At that contrast no pixel can flash however fast the lines move.
- *  - Full-contrast lines only cover small areas: the braided divider.
- *  - A governor caps how often lines cross any one pixel (all layers together) at a rate set per
- *    field: well under WCAG's three a second where the lines are at full contrast, and faster in
- *    the low-contrast fields, where it only bounds how far the lines run after the input.
+ *  - A governor caps how often lines cross any one pixel (all layers together). At this contrast
+ *    it only bounds how far the lines run after the input.
  *  - The drift driven by travel only ever runs one way. Gratings that drift are far less
  *    provocative than ones that vibrate or reverse. The centres follow the scroll position both
  *    ways, under the same governor.
  *  - prefers-reduced-motion leaves a still frame.
  */
 
-export type Kind = "rosette" | "braid";
-
-const MODE: Record<Kind, number> = { rosette: 0, braid: 1 };
+export type Kind = "rosette";
 
 const HEX = { ink: "#2A1520", burg: "#46192B", pink: "#F75394", bone: "#F3EAE4" };
 type Lin = [number, number, number];
@@ -38,14 +34,14 @@ const lumY = (l: Lin) => 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
 
 /** Largest luminance difference between the lines and the ground of a pattern that fills its field. */
 const SOFT = 0.05;
-/** Line crossings per second at any pixel, all layers summed: full-contrast lines, then the low-contrast fields. */
-const FMAX = { loud: 2, soft: 10 };
+/** Line crossings per second at any pixel, all layers summed. */
+const FMAX = 10;
 /**
  * Most the targets may run ahead of the drawn state, in line crossings at one pixel. With FMAX
  * it bounds how long the lines keep easing after the visitor stops: the loop sleeps within
  * about three seconds.
  */
-const LAG = { loud: 1.5, soft: 8 };
+const LAG = 8;
 /** Input low-pass time constant, in seconds. */
 const TAU = 0.35;
 /**
@@ -58,19 +54,14 @@ const DPR_CAP = 2;
 
 // Ground, sender lines, receiver lines. Each ground matches the field's CSS background
 // (styles.module.css), so the canvas fading in over the still image shows no edge.
-const PALETTE: Record<number, Lin[]> = {
-  0: [lin(HEX.ink), lin(HEX.pink), lin(HEX.bone)],
-  1: [lin(HEX.ink), lin(HEX.pink), lin(HEX.bone)],
-};
-// Sender and receiver alpha where the area is small enough for full contrast.
-const LOUD: Record<number, [number, number]> = { 1: [1, 1] };
+const PALETTE: Lin[] = [lin(HEX.ink), lin(HEX.pink), lin(HEX.bone)];
 
 const VS = `#version 300 es
 in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 
 const FS = `#version 300 es
 precision highp float;
-uniform vec2 uRes;uniform float uDpr;uniform int uMode;
+uniform vec2 uRes;uniform float uDpr;
 uniform float uS[6];
 uniform vec3 uG,uC1,uC2;uniform vec2 uA;
 out vec4 o;
@@ -104,17 +95,8 @@ float rosette(vec2 p,vec2 c,float k,float k2,float A,float psi){
 void main(){
   vec2 p=vec2(gl_FragCoord.x,uRes.y*uDpr-gl_FragCoord.y)/uDpr;
   accC=vec3(0.);accW=0.;maxW=0.;maxL=0.;gnd=uG;
-  if(uMode==0){
-    add(cov(rosette(p,vec2(uS[2],uS[3]),9.,5.,55.,uS[0]),5.,1.5)*uA.x,uC1);
-    add(cov(rosette(p,vec2(uS[4],uS[5]),10.,7.,55.,uS[1]),5.,1.5)*uA.y,uC2);
-  } else {
-    float h=uRes.y,lam=180.;
-    float w1=(p.y-.5*h)-.32*h*sin(2.*PI*p.x/lam+uS[0]);
-    float w2=(p.y-.5*h)-.32*h*sin(2.*PI*p.x/lam+uS[1]+PI);
-    add(cov(w1,4.,1.3)*(1.-smoothstep(10.,12.,abs(w1))),uC1);
-    add(cov(w2,4.,1.3)*(1.-smoothstep(10.,12.,abs(w2)))*.9,uC2);
-    add(max(1.-smoothstep(.6,1.4,abs(p.y-1.5)),1.-smoothstep(.6,1.4,abs(p.y-(h-1.5)))),uC2);
-  }
+  add(cov(rosette(p,vec2(uS[2],uS[3]),9.,5.,55.,uS[0]),5.,1.5)*uA.x,uC1);
+  add(cov(rosette(p,vec2(uS[4],uS[5]),10.,7.,55.,uS[1]),5.,1.5)*uA.y,uC2);
   o=vec4(toS(resolve()),1.);
 }`;
 
@@ -130,7 +112,6 @@ type Field = {
   canvas: HTMLCanvasElement;
   gl: WebGL2RenderingContext;
   u: Record<string, WebGLUniformLocation | null>;
-  mode: number;
   /** Drawn parameters, targets, and the running sum of travel-driven targets. */
   s: number[];
   t: number[];
@@ -149,17 +130,13 @@ type Field = {
   lag: number;
 };
 
-// Rosette: the two turns, and how far the centres have closed in (0 apart, 1 closest).
-// Braid: the two phases.
-const PARAMS: Record<number, number> = { 0: 3, 1: 2 };
+// The two turns, and how far the centres have closed in (0 apart, 1 closest).
+const PARAMS = 3;
 // Parameters driven by accumulated travel. The governor pulls these back when they run too far
 // ahead; the rest follow from the field's size.
-const MONO: Record<number, number[]> = { 0: [1, 1, 1], 1: [1, 1] };
+const MONO = [1, 1, 1];
 /** The state drawn for the still frame (and the first frame before any input). */
-const STILL_ACC: Record<number, number[]> = {
-  0: [1.1, -0.8, 0],
-  1: [1.2, -1.2],
-};
+const STILL_ACC = [1.1, -0.8, 0];
 /**
  * Each rosette centre's distance from the middle of the field, as a share of its width, when
  * apart and how much of that closes as the hero scrolls away. The ring sets overlap everywhere;
@@ -169,50 +146,38 @@ const SEP = { apart: 0.17, close: 0.12 };
 /** Share of the field's height scrolled away at which the centres are closest. */
 const CLOSE_AT = 0.6;
 const STILL_INPUT: Input = { travel: 0 };
-const loud = (mode: number) => mode in LOUD;
-
-function sensitivity(mode: number, W: number, H: number) {
-  if (mode === 0) {
-    // 55 * (1 + 0.45 * 0.7) px per radian of turn. A centre moved 1 px moves the rings up to
-    // 1 + 55 * (9 + 0.45 * 5) / 260 px (most near the centre, where the petals swing), and closing
-    // in fully moves each centre SEP.close * W.
-    const c = 3.7 * SEP.close * W;
-    return { K: [[72.3, 0, c], [0, 72.3, c]], pitch: [5, 5] };
-  }
-  return { K: [[0.32 * H, 0], [0, 0.32 * H]], pitch: [4, 4] };
+function sensitivity(W: number) {
+  // 55 * (1 + 0.45 * 0.7) px per radian of turn. A centre moved 1 px moves the rings up to
+  // 1 + 55 * (9 + 0.45 * 5) / 260 px (most near the centre, where the petals swing), and closing
+  // in fully moves each centre SEP.close * W.
+  const c = 3.7 * SEP.close * W;
+  return { K: [[72.3, 0, c], [0, 72.3, c]], pitch: [5, 5] };
 }
 
 function targets(f: Field, I: Input) {
   const { t, acc: a, H } = f;
   const d = I.travel;
-  if (f.mode === 0) {
-    // The two rosettes turn in opposite directions with travel; their fringes move where the
-    // ring sets overlap, between the centres.
-    a[0] += d * 0.008;
-    a[1] -= d * 0.006;
-    // The centres close in towards where the scroll position puts them, at most a little faster
-    // than scrolling there would, so pointer travel can finish a move the governor held back.
-    const goal = Math.min(1, Math.max(0, (I.prog ?? 0) / CLOSE_AT));
-    const most = (2 * d) / (CLOSE_AT * Math.max(H, 1));
-    a[2] += Math.max(-most, Math.min(most, goal - a[2]));
-    t[0] = a[0];
-    t[1] = a[1];
-    t[2] = a[2];
-  } else {
-    a[0] += d * 0.006;
-    a[1] -= d * 0.006;
-    t[0] = a[0];
-    t[1] = a[1];
-  }
+  // The two rosettes turn in opposite directions with travel; their fringes move where the
+  // ring sets overlap, between the centres.
+  a[0] += d * 0.008;
+  a[1] -= d * 0.006;
+  // The centres close in towards where the scroll position puts them, at most a little faster
+  // than scrolling there would, so pointer travel can finish a move the governor held back.
+  const goal = Math.min(1, Math.max(0, (I.prog ?? 0) / CLOSE_AT));
+  const most = (2 * d) / (CLOSE_AT * Math.max(H, 1));
+  a[2] += Math.max(-most, Math.min(most, goal - a[2]));
+  t[0] = a[0];
+  t[1] = a[1];
+  t[2] = a[2];
 }
 
 /** Move the drawn state towards the targets, no faster than the field's line-crossing limit. */
 function govern(f: Field, dt: number) {
   const { K, pitch } = f.k;
   const { s, t } = f;
-  const mono = MONO[f.mode];
-  const fmax = loud(f.mode) ? FMAX.loud : FMAX.soft;
-  const maxLag = loud(f.mode) ? LAG.loud : LAG.soft;
+  const mono = MONO;
+  const fmax = FMAX;
+  const maxLag = LAG;
   // A pixel sees every layer's lines cross it, so the rates add.
   const rate = (d: number[]) =>
     K.reduce((tot, row, l) => tot + row.reduce((sum, k, i) => sum + k * Math.abs(d[i]), 0) / pitch[l], 0);
@@ -237,15 +202,15 @@ function govern(f: Field, dt: number) {
   f.lag = rate(lag);
 }
 
-function alphas(mode: number): [number, number] {
-  const [g, c1, c2] = PALETTE[mode];
+function alphas(): [number, number] {
+  const [g, c1, c2] = PALETTE;
   const clamp = (c: Lin) => Math.min(1, SOFT / Math.max(1e-6, Math.abs(lumY(c) - lumY(g))));
-  return LOUD[mode] || [clamp(c1), clamp(c2)];
+  return [clamp(c1), clamp(c2)];
 }
 
 function makeField(el: HTMLElement, canvas = document.createElement("canvas")): Field | null {
   const kind = el.dataset.pattern as Kind;
-  if (!(kind in MODE)) return null;
+  if (kind !== "rosette") return null;
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
   if (!gl) return null;
   const compile = (type: number, src: string) => {
@@ -267,21 +232,19 @@ function makeField(el: HTMLElement, canvas = document.createElement("canvas")): 
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const u: Field["u"] = {};
-  for (const name of ["uRes", "uDpr", "uMode", "uS", "uG", "uC1", "uC2", "uA"]) {
+  for (const name of ["uRes", "uDpr", "uS", "uG", "uC1", "uC2", "uA"]) {
     u[name] = gl.getUniformLocation(program, name);
   }
-  const mode = MODE[kind];
-  const n = PARAMS[mode];
-  const [g, c1, c2] = PALETTE[mode];
-  gl.uniform1i(u.uMode, mode);
+  const n = PARAMS;
+  const [g, c1, c2] = PALETTE;
   gl.uniform3fv(u.uG, g);
   gl.uniform3fv(u.uC1, c1);
   gl.uniform3fv(u.uC2, c2);
-  gl.uniform2fv(u.uA, alphas(mode));
+  gl.uniform2fv(u.uA, alphas());
   return {
-    el, canvas, gl, u, mode,
-    s: new Array(n).fill(0), t: new Array(n).fill(0), acc: STILL_ACC[mode].slice(),
-    k: sensitivity(mode, 1, 1), W: 0, H: 0, dpr: 0, visible: true, resizing: false, lost: false, rate: 0, peakRate: 0, lag: 0,
+    el, canvas, gl, u,
+    s: new Array(n).fill(0), t: new Array(n).fill(0), acc: STILL_ACC.slice(),
+    k: sensitivity(1), W: 0, H: 0, dpr: 0, visible: true, resizing: false, lost: false, rate: 0, peakRate: 0, lag: 0,
   };
 }
 
@@ -296,7 +259,7 @@ function layout(f: Field, W = f.el.clientWidth, H = f.el.clientHeight, dpr = dpr
   f.dpr = dpr;
   f.canvas.width = Math.round(W * dpr);
   f.canvas.height = Math.round(H * dpr);
-  f.k = sensitivity(f.mode, W, H);
+  f.k = sensitivity(W);
   if (first) {
     targets(f, STILL_INPUT);
     f.s = f.t.slice();
@@ -304,7 +267,7 @@ function layout(f: Field, W = f.el.clientWidth, H = f.el.clientHeight, dpr = dpr
     // Keep the travel-driven state; the parameters that follow the field's size jump to it at
     // once rather than drifting there under the governor.
     targets(f, STILL_INPUT);
-    MONO[f.mode].forEach((mono, i) => {
+    MONO.forEach((mono, i) => {
       if (!mono) f.s[i] = f.t[i];
     });
   }
@@ -323,10 +286,8 @@ function draw(f: Field) {
   gl.uniform2f(u.uRes, f.W, f.H);
   gl.uniform1f(u.uDpr, f.dpr);
   const s = new Float32Array(6);
-  if (f.mode === 0) {
-    const half = f.W * (SEP.apart - SEP.close * f.s[2]);
-    s.set([f.s[0], f.s[1], f.W / 2 - half, f.H / 2, f.W / 2 + half, f.H / 2]);
-  } else s.set(f.s);
+  const half = f.W * (SEP.apart - SEP.close * f.s[2]);
+  s.set([f.s[0], f.s[1], f.W / 2 - half, f.H / 2, f.W / 2 + half, f.H / 2]);
   gl.uniform1fv(u.uS, s);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }

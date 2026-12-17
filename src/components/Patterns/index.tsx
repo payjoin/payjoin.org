@@ -38,7 +38,6 @@ export function usePatterns() {
       load().then((m) => {
         window.__patternStills = m.renderStills({
           rosette: [1440, 900],
-          braid: [720, 56],
         });
       });
       return;
