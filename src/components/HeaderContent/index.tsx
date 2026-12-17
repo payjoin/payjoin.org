@@ -78,6 +78,7 @@ export default function HeaderContent() {
         </div>
       </div>
       <div className="bg-tertiary w-full box-border flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-16 gap-y-8 px-8 py-12">
+        <p className={`${styles.barLabel} w-full m-0`}>Wallets and services that enable Payjoin</p>
         <WalletLogo href="https://bluewallet.io" src="/img/bluewallet.svg" alt="bluewallet logo" />
         <WalletLogo
           href="https://github.com/ValeraFinebits/btcpayserver-payjoin-plugin"

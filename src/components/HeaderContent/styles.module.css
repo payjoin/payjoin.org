@@ -39,3 +39,8 @@
 .exposed {
   color: #f7931a;
 }
+
+.barLabel {
+  @apply text-white text-sm font-semibold;
+  opacity: 0.75;
+}
