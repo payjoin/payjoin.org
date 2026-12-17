@@ -17,6 +17,7 @@ export default function Donate(): JSX.Element {
               width: 312px;
               height: 312px;
               border-radius: 50%;
+              corner-shape: round;
               border: 8px solid #f75394;
               display: flex;
               align-items: center;
@@ -33,6 +34,7 @@ export default function Donate(): JSX.Element {
               width: 280px;
               height: 280px;
               border-radius: 50%;
+              corner-shape: round;
               overflow: hidden;
               -webkit-mask-image: radial-gradient(circle at center, transparent 16px, black 17px);
               mask-image: radial-gradient(circle at center, transparent 16px, black 17px);

@@ -86,14 +86,14 @@ export default function Mailroom(): JSX.Element {
           background: rgba(247, 83, 148, 0.1);
           color: #f75394;
           padding: 0.15rem 0.4rem;
-          border-radius: 3px;
+          border-radius: calc(3px * var(--pj-round));
           font-size: 0.88rem;
         }
         .mr-trust-box {
           background: rgba(247, 83, 148, 0.07);
           border-left: 4px solid #f75394;
           padding: 1.5rem 2rem;
-          border-radius: 0 8px 8px 0;
+          border-radius: 0 calc(8px * var(--pj-round)) calc(8px * var(--pj-round)) 0;
           margin-top: 1rem;
         }
         .mr-trust-box h2 {
@@ -112,7 +112,7 @@ export default function Mailroom(): JSX.Element {
           border-collapse: separate;
           border-spacing: 0;
           margin-top: 1rem;
-          border-radius: 8px;
+          border-radius: calc(8px * var(--pj-round));
           overflow: hidden;
         }
         .mr-table th {
@@ -154,7 +154,7 @@ export default function Mailroom(): JSX.Element {
           padding: 0.85rem 1rem;
           background: rgba(255, 255, 255, 0.04);
           border: 1px solid #2a2a2a;
-          border-radius: 8px;
+          border-radius: calc(8px * var(--pj-round));
           font-size: 0.93rem;
         }
         .mr-ops-name {
@@ -190,7 +190,7 @@ export default function Mailroom(): JSX.Element {
           background: #f75394;
           color: #fff;
           padding: 2.5rem 2rem;
-          border-radius: 8px;
+          border-radius: calc(8px * var(--pj-round));
           text-align: center;
           margin: 3rem 0;
         }

@@ -43,7 +43,7 @@ export function SubscribeForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="text-xl text-white cursor-pointer transition-all px-8 py-4 rounded-lg bg-primary hover:bg-pink-500 border-none"
+        className="text-xl text-white cursor-pointer transition-all px-8 py-4 rounded-lg pj-squircle bg-primary hover:bg-pink-500 border-none"
       >
         {status === "loading" ? "..." : "Subscribe"}
       </button>
