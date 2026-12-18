@@ -136,7 +136,7 @@ test("the hero's first action is a fragment link to the demo that works without 
   const link = hero.match(/<a\s+href={`#\${DEMO_ID}`}[^>]*>\s*Try a Payjoin\s*<\/a>/);
   assert.ok(link, "Try a Payjoin is not a fragment link to the demo");
   assert.match(link[0], /bg-primary/);
-  assert.match(hero, /<Button variant="secondary">Learn More<\/Button>/);
-  assert.ok(hero.indexOf("Try a Payjoin") < hero.indexOf("Learn More"));
+  assert.match(hero, /<Button variant="secondary">Integrate with your AI<\/Button>/);
+  assert.ok(hero.indexOf("Try a Payjoin") < hero.indexOf("Integrate with your AI"));
   assert.match(read("src/components/SiteDemo/index.tsx"), /id={DEMO_ID}/);
 });

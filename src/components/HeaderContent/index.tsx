@@ -72,8 +72,8 @@ export default function HeaderContent() {
           >
             Try a Payjoin
           </a>
-          <a href="./docs/how-payjoin-saves">
-            <Button variant="secondary">Learn More</Button>
+          <a href="/integrate">
+            <Button variant="secondary">Integrate with your AI</Button>
           </a>
         </div>
       </div>
