@@ -5,6 +5,7 @@ type FeatureItem = {
   title: string;
   description: JSX.Element;
   link: string;
+  linkText?: string;
 };
 
 const FeatureList: FeatureItem[] = [
@@ -28,7 +29,8 @@ const FeatureList: FeatureItem[] = [
         the send and receive flow they know, and get Payjoin whenever the other wallet supports it.
       </>
     ),
-    link: "https://payjoindevkit.org"
+    link: "/integrate",
+    linkText: "Integrate with your AI"
   },
   {
     audience: "For everyone",
@@ -44,7 +46,7 @@ const FeatureList: FeatureItem[] = [
   },
 ];
 
-function Feature({ audience, title, description, link }: FeatureItem) {
+function Feature({ audience, title, description, link, linkText = "Learn More" }: FeatureItem) {
   return (
     <div className="pj-squircle bg-secondary rounded-lg p-4 w-72 flex flex-col justify-between items-start">
       <div className="text-left text-xl">
@@ -52,7 +54,7 @@ function Feature({ audience, title, description, link }: FeatureItem) {
         <Heading as="h3">{title}</Heading>
         <p>{description}</p>
       </div>
-      <a href={link}>Learn More</a>
+      <a href={link}>{linkText}</a>
     </div>
   );
 }
