@@ -3,14 +3,25 @@
 @tailwind utilities;
 
 /*
- * Payjoin brand colors:
- *   primary: #f75394 (pink)
- *   secondary: #46192b (dark burgundy)
- *   tertiary: #6A394C (medium burgundy)
+ * Colours. Tailwind's primary, secondary and tertiary (tailwind.config.js) are --pj-pink,
+ * --pj-ground and --pj-raise; change them together. The hero's pattern draws on the ground too
+ * (HEX in src/components/Patterns/engine.ts).
  *
- * Infima shades generated from #f75394.
  * Light mode is disabled (dark mode forced in docusaurus.config.ts).
  */
+:root {
+  --pj-ground: #260a18;
+  --pj-raise: #31101f;
+  --pj-raise-2: #3d1729;
+  --pj-line: #4e2336;
+  --pj-line-2: #7a4a5e;
+  --pj-ink: #fbedf2;
+  --pj-ink-2: #d9bcc7;
+  --pj-mute: #b48d9c;
+  --pj-pink: #f75394;
+  --pj-pink-hi: #ff6fa8;
+  --pj-blush: #ffd6e4;
+}
 
 /*
  * Instrument Sans, self-hosted. scripts/subset-fonts.py builds the files; the roman one is
@@ -141,7 +152,8 @@ kbd {
   --pj-r: calc(0.5rem * var(--pj-round));
 }
 
-[data-theme="dark"] {
+/* Infima's shades are generated from #f75394. The html is there to outrank Infima's own rule. */
+html[data-theme="dark"] {
   --ifm-color-primary: #f75394;
   --ifm-color-primary-dark: #f63382;
   --ifm-color-primary-darker: #f52379;
@@ -149,13 +161,204 @@ kbd {
   --ifm-color-primary-light: #f873a6;
   --ifm-color-primary-lighter: #f983af;
   --ifm-color-primary-lightest: #fbb3cd;
+  --ifm-background-color: var(--pj-ground);
+  --ifm-background-surface-color: var(--pj-raise);
+  --ifm-font-color-base: var(--pj-ink);
+  --ifm-toc-border-color: var(--pj-line);
+  --ifm-hr-background-color: var(--pj-line);
+  --ifm-table-border-color: var(--pj-line);
+  --ifm-heading-font-weight: 600;
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
 
+/* The code theme writes its background inline. */
+.theme-code-block,
+.theme-code-block pre {
+  background: var(--pj-raise) !important;
+}
+
+::selection {
+  background: var(--pj-pink);
+  color: var(--pj-ground);
+}
+
+/* Navigation bar and footer sit on the page's ground, divided from it by a hairline. */
+.navbar--dark {
+  --ifm-navbar-background-color: var(--pj-ground);
+  --ifm-navbar-link-color: var(--pj-ink);
+  --ifm-navbar-shadow: none;
+  border-bottom: 1px solid var(--pj-line);
+  font-size: 0.875rem;
+}
+
+.navbar__title {
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .footer--dark {
-  --ifm-footer-background-color: #2a1520;
-  --ifm-footer-link-color: #ddd;
-  --ifm-footer-title-color: #fff;
+  --ifm-footer-background-color: var(--pj-ground);
+  --ifm-footer-color: var(--pj-mute);
+  --ifm-footer-link-color: var(--pj-ink-2);
+  --ifm-footer-title-color: var(--pj-ink);
+  padding-inline: var(--pj-pad);
+  overflow: hidden;
+  border-top: 1px solid var(--pj-line);
+  font-size: 0.875rem;
+}
+
+.footer--dark .container {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.footer--dark .footer__title {
+  font-size: 0.875rem;
+}
+
+.footer--dark .text--center {
+  text-align: left;
+}
+
+/* The name, set large above the copyright line (docusaurus.config.ts). */
+.pj-mark {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+  margin: 1rem 0 1.5rem -0.04em;
+  color: var(--pj-ink);
+  font-size: min(21vw, 21.25rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.24;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.pj-mark img {
+  flex: none;
+  width: 0.72em;
+  height: 0.72em;
+}
+
+/*
+ * Layout and type the homepage's sections share. .pj-grid is the page's columns: five on a wide
+ * screen, four on a tablet, two on a phone.
+ */
+:root {
+  --pj-pad: 2rem;
+  --pj-gutter: 1.5rem;
+  --pj-section: 10.5rem;
+  --pj-cols: 25fr 25fr 25fr 18fr 7fr;
+}
+
+@media (max-width: 1180px) {
+  :root {
+    --pj-cols: repeat(4, 1fr);
+    --pj-section: 8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --pj-cols: 1fr 1fr;
+    --pj-pad: 1.25rem;
+    --pj-gutter: 1rem;
+    --pj-section: 6.5rem;
+  }
+}
+
+.pj-grid {
+  display: grid;
+  grid-template-columns: var(--pj-cols);
+  column-gap: var(--pj-gutter);
+  box-sizing: border-box;
+  width: 100%;
+  padding-inline: var(--pj-pad);
+}
+
+.pj-title {
+  margin: 0;
+  font-size: clamp(2.375rem, 3.9vw, 3.75rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.pj-subtitle {
+  margin: 0;
+  font-size: clamp(1.625rem, 2.3vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.pj-btn {
+  --pj-r: calc(0.875rem * var(--pj-round));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 3.25rem;
+  padding: 0 1.75rem;
+  border: 0;
+  border-radius: var(--pj-r);
+  background: var(--pj-pink);
+  color: var(--pj-ground);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+
+.pj-btn:hover {
+  background: var(--pj-pink-hi);
+  color: var(--pj-ground);
+  text-decoration: none;
+}
+
+.pj-btn:focus-visible {
+  outline: 2px solid var(--pj-blush);
+  outline-offset: 4px;
+}
+
+/* Where the button is cut out with a mask, a ring outside it would be cut away too. */
+@supports not (corner-shape: squircle) {
+  .pj-btn:focus-visible {
+    outline-color: var(--pj-ground);
+    outline-offset: -5px;
+  }
+}
+
+.pj-btn[disabled] {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* A link that leads on from a section, with an arrow after it. */
+.pj-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  color: var(--pj-pink);
+  font-weight: 500;
+}
+
+.pj-more::after {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.pj-more:hover {
+  color: var(--pj-blush);
+  text-decoration: none;
 }

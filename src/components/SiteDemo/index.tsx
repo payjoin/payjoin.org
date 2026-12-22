@@ -142,7 +142,7 @@ export default function SiteDemo() {
       onPointerEnter={load}
     >
       <div className={styles.inner}>
-        <h2 id="site-demo-title" ref={headingRef} tabIndex={-1} className={styles.title}>
+        <h2 id="site-demo-title" ref={headingRef} tabIndex={-1} className={`pj-title ${styles.title}`}>
           Try a Payjoin
         </h2>
         <noscript>

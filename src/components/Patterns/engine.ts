@@ -11,7 +11,7 @@
  * Moving line patterns can provoke seizures in people with photosensitive epilepsy, so every
  * field is held inside these limits, from WCAG 2.2 SC 2.3.1 and ITU-R BT.1702-3 Annex 1:
  *  - A pattern that fills its field keeps the luminance of its lines within SOFT of the ground,
- *    half the 0.10 at which WCAG counts a change as a flash and ITU counts a pattern as
+ *    about a third of the 0.10 at which WCAG counts a change as a flash and ITU counts a pattern as
  *    harmful. At that contrast no pixel can flash however fast the lines move.
  *  - A governor caps how often lines cross any one pixel (all layers together). At this contrast
  *    it only bounds how far the lines run after the input.
@@ -23,7 +23,7 @@
 
 export type Kind = "rosette";
 
-const HEX = { ink: "#2A1520", burg: "#46192B", pink: "#F75394", bone: "#F3EAE4" };
+const HEX = { ground: "#260A18", pink: "#F75394", pinkHi: "#FF6FA8" };
 type Lin = [number, number, number];
 const s2l = (c: number) => {
   c /= 255;
@@ -33,7 +33,7 @@ const lin = (h: string): Lin => [1, 3, 5].map((i) => s2l(parseInt(h.substr(i, 2)
 const lumY = (l: Lin) => 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
 
 /** Largest luminance difference between the lines and the ground of a pattern that fills its field. */
-const SOFT = 0.05;
+const SOFT = 0.035;
 /** Line crossings per second at any pixel, all layers summed. */
 const FMAX = 10;
 /**
@@ -54,7 +54,7 @@ const DPR_CAP = 2;
 
 // Ground, sender lines, receiver lines. Each ground matches the field's CSS background
 // (styles.module.css), so the canvas fading in over the still image shows no edge.
-const PALETTE: Lin[] = [lin(HEX.ink), lin(HEX.pink), lin(HEX.bone)];
+const PALETTE: Lin[] = [lin(HEX.ground), lin(HEX.pink), lin(HEX.pinkHi)];
 
 const VS = `#version 300 es
 in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;

@@ -5,24 +5,29 @@
 .section {
   /* Literal values, not Infima's variables: those follow data-theme, which the site sets to
      dark by script, so without JavaScript they would be the light theme's. */
-  --pjd-bg: theme("colors.tertiary.DEFAULT");
-  --pjd-text: #ffffff;
-  --pjd-muted: #dadde1;
-  --pjd-line: #a4868f;
-  --pjd-box: #1b1b1d;
+  --pjd-bg: theme("colors.secondary.DEFAULT");
+  --pjd-panel: theme("colors.tertiary.DEFAULT");
+  --pjd-text: #fbedf2;
+  --pjd-muted: #d9bcc7;
+  --pjd-line: #94657a;
+  --pjd-over: #3d1729;
+  /* A box as the chain records it: no owner, so no owner's colour. */
+  --pjd-box: #2e272b;
   --pjd-accent: theme("colors.primary.DEFAULT");
-  /* Owner colours. Only these carry meaning. */
+  /* Owner colours, and the text that goes on each. Only these carry meaning. */
   --pjd-sender: theme("colors.primary.DEFAULT");
-  --pjd-you: #54c7ec;
-  --pjd-payee: #ffffff;
-  --pjd-radius: calc(0.75rem * var(--pj-round));
+  --pjd-you: #ffd6e4;
+  --pjd-payee: #8c5168;
+  --pjd-on-light: theme("colors.secondary.DEFAULT");
+  --pjd-on-dark: #ffffff;
+  --pjd-radius: calc(1.125rem * var(--pj-round));
   /* The loupe, and the drawing seen through it with its colour drained. */
-  --pjd-glass: #474548;
-  --pjd-glass-line: #b9b6ba;
-  --pjd-rim-light: #f4ecef;
-  --pjd-rim-dark: #8d7580;
+  --pjd-glass: #4a4247;
+  --pjd-glass-line: #b9b0b5;
+  --pjd-rim-light: #ffe3ec;
+  --pjd-rim-dark: #a9788b;
   --pjd-rim-text: theme("colors.secondary.DEFAULT");
-  --pjd-handle: #2a1520;
+  --pjd-handle: #7a3a54;
   /* Smaller on the narrowest phones, so the glass covers less than half the transaction. */
   --pjd-loupe: clamp(9rem, 46vw, 11rem);
   --pjd-loupe-rest: 0.42;
@@ -30,7 +35,8 @@
   --pjd-land: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   width: 100%;
-  padding: 3rem 1rem;
+  padding: 0 0 var(--pj-section);
+  box-sizing: border-box;
   /* The drawing under the glass is enlarged, and may reach past the edge of a phone's screen. */
   overflow-x: clip;
   background: var(--pjd-bg);
@@ -41,15 +47,11 @@
 }
 
 .inner {
-  max-width: 1000px;
-  margin: 0 auto;
+  padding-inline: var(--pj-pad);
 }
 
 .title {
-  margin: 0 0 2rem;
-  font-size: 2.5rem;
-  line-height: 1;
-  text-align: center;
+  margin-bottom: 1.5rem;
 }
 
 /* The hero's button sends focus here. A ring shows only to someone moving by keyboard. */
@@ -78,21 +80,35 @@
 }
 
 .claim {
-  margin: 0 0 1.25rem;
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.3;
+  margin: 0 0 2rem;
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.36;
+  text-wrap: balance;
 }
 
 .claim em {
-  color: var(--pjd-you);
+  display: block;
+  margin-top: 0.75rem;
+  color: var(--pjd-accent);
   font-style: normal;
+}
+
+/* On a phone the panel runs to the screen's edges. */
+.panel {
+  min-width: 0;
+  margin-inline: calc(var(--pj-pad) * -1);
+  padding: 1.5rem var(--pj-pad);
+  background: var(--pjd-panel);
 }
 
 .board {
   position: relative;
   display: grid;
   gap: 1.25rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--pjd-over);
 }
 
 .txwrap {
@@ -126,14 +142,17 @@
 
 .sender {
   --pjd-owner: var(--pjd-sender);
+  --pjd-on: var(--pjd-on-light);
 }
 
 .you {
   --pjd-owner: var(--pjd-you);
+  --pjd-on: var(--pjd-on-light);
 }
 
 .payee {
   --pjd-owner: var(--pjd-payee);
+  --pjd-on: var(--pjd-on-dark);
 }
 
 /* The usual reading, drawn: a bracket around inputs taken to share an owner. */
@@ -162,7 +181,7 @@
   box-sizing: border-box;
   width: 100%;
   min-height: 3.6rem;
-  padding: 0.4rem 0.6rem;
+  padding: 0.5rem 0.875rem;
   border-radius: var(--pjd-radius);
   color: inherit;
   font: inherit;
@@ -170,9 +189,9 @@
 }
 
 .box {
-  border: 1px solid var(--pjd-line);
-  border-left: 6px solid var(--pjd-owner, var(--pjd-glass-line));
-  background: var(--pjd-box);
+  border: 1px solid var(--pjd-owner, var(--pjd-glass-line));
+  background: var(--pjd-owner, var(--pjd-box));
+  color: var(--pjd-on, var(--pjd-on-dark));
 }
 
 .box b {
@@ -185,7 +204,6 @@
 
 .who {
   display: block;
-  color: var(--pjd-muted);
   font-size: 0.8125rem;
   line-height: 1.35;
 }
@@ -199,7 +217,7 @@
 .slot {
   display: grid;
   place-items: center;
-  border: 2px dashed var(--pjd-line);
+  border: 1.5px dashed var(--pjd-line);
   color: var(--pjd-muted);
   font-size: 0.8125rem;
   /* Two lines of this must fit the minimum height, or the slot is taller than its box. */
@@ -214,7 +232,7 @@
 
 .over {
   border-color: var(--pjd-text);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--pjd-over);
   color: var(--pjd-text);
 }
 
@@ -231,10 +249,6 @@
 }
 
 /* What the chain records. Names keep their space so every box stays where it is. */
-.chain .box {
-  border-color: var(--pjd-glass-line);
-}
-
 .chain .who,
 .chain .slot,
 .chain .verdict {
@@ -287,7 +301,7 @@
   position: relative;
   max-width: 14rem;
   padding-right: 2rem;
-  box-shadow: 0 6px 0 -2px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 2px 4px rgba(14, 2, 8, 0.3), 0 10px 24px rgba(14, 2, 8, 0.35);
   cursor: grab;
   /* A touch that starts here drags the item instead of scrolling the page. */
   touch-action: none;
@@ -300,7 +314,6 @@
   position: absolute;
   top: 50%;
   right: 0.6rem;
-  color: var(--pjd-line);
   font-size: 1.25rem;
   transform: translateY(-50%);
 }
@@ -331,6 +344,8 @@
   cursor: pointer;
   font: inherit;
   text-decoration: underline;
+  text-decoration-color: var(--pjd-accent);
+  text-underline-offset: 4px;
 }
 
 /* The loupe's resting place: a socket its own size, under its name. On a phone, below the
@@ -428,7 +443,8 @@
 
 .reading {
   max-width: 44rem;
-  margin: 1.25rem 0 0;
+  margin: 1.75rem 0 0;
+  text-wrap: pretty;
 }
 
 .aside {
@@ -494,16 +510,11 @@
   .section {
     --pjd-loupe: 15rem;
     --pjd-loupe-rest: 0.46;
-    padding: 5rem 2rem;
   }
 
-  .title {
-    margin-bottom: 3rem;
-    font-size: 3.75rem;
-  }
-
-  .claim {
-    font-size: 1.75rem;
+  .panel {
+    margin-inline: 0;
+    padding: 2.5rem;
   }
 
   .live .board {
@@ -534,12 +545,22 @@
   }
 
   .tx {
-    gap: 0 3rem;
+    gap: 0 2.5rem;
   }
 
   .pair {
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
+  }
+}
+
+/* Room for the text beside the panel. */
+@media (min-width: 1181px) {
+  .live {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: var(--pj-gutter);
+    align-items: start;
   }
 }
 

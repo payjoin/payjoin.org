@@ -219,7 +219,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} The Payjoin Developers`,
+      copyright: `<div class="pj-mark" aria-hidden="true">Payjoin<img src="/svg/monad.svg" alt="" width="36" height="36" loading="lazy"></div>Copyright © ${new Date().getFullYear()} The Payjoin Developers`,
     },
     prism: {
       theme: prismThemes.github,

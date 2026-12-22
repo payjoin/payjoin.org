@@ -73,8 +73,8 @@ export default function Integrate() {
     >
       <main className={`bg-secondary ${styles.page}`}>
         <div className={styles.column}>
-          <h1 className="text-5xl">Integrate Payjoin with your AI</h1>
-          <p className="text-xl">
+          <h1 className="pj-title">Integrate Payjoin with your AI</h1>
+          <p className={styles.lede}>
             Paste this into your coding agent (Claude Code, Codex, Cursor or another) from your project's folder. It
             reads your code, asks you what it can't learn there, and works out a spec and clickable mockups with you
             before anyone writes integration code.
@@ -83,7 +83,7 @@ export default function Integrate() {
             <button
               type="button"
               onClick={copy}
-              className="pj-squircle rounded-lg bg-primary hover:bg-pink-500 text-white text-xl border-none cursor-pointer px-8 py-3"
+              className="pj-btn pj-squircle"
             >
               {state === "copied" ? "Copied" : "Copy prompt"}
             </button>

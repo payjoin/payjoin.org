@@ -7,6 +7,12 @@
   margin: 0 auto;
 }
 
+.lede {
+  margin-top: 1.75rem;
+  color: var(--pj-ink-2);
+  font-size: 1.25rem;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
