@@ -1,5 +1,6 @@
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import Layout from "@theme/Layout";
+import Batching from "../components/Batching";
 import WhyPayjoin from "../components/HomepageFeatures";
 import HeaderContent from "../components/HeaderContent";
 import SiteDemo from "../components/SiteDemo";
@@ -19,6 +20,7 @@ export default function Home(): JSX.Element {
     >
       <main className={styles.home}>
         <HeaderContent />
+        <Batching />
         <Wallets />
         <WhyPayjoin />
         <Testimonials />
