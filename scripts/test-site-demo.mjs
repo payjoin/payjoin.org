@@ -13,10 +13,12 @@ const states = JSON.parse(read("src/components/SiteDemo/states.json"));
 const sum = (coins) => coins.reduce((total, coin) => total + coin.sat, 0);
 const count = (text, pattern) => (text.match(pattern) || []).length;
 
-test("the homepage shows the demo where the Figma embed was", () => {
+test("the demo has its own page, and old links to it on the homepage go there", () => {
+  assert.match(read("src/pages/try-a-payjoin.tsx"), /<SiteDemo \/>/);
+  assert.match(read("src/components/SiteDemo/path.ts"), /DEMO_PATH = "\/try-a-payjoin"/);
   const homepage = read("src/pages/index.tsx");
-  assert.match(homepage, /<SiteDemo \/>/);
-  assert.doesNotMatch(homepage, /Figma/i);
+  assert.doesNotMatch(homepage, /<SiteDemo/);
+  assert.match(homepage, /hash === "#try-a-payjoin"\) window\.location\.replace\(DEMO_PATH\)/);
 });
 
 test("the drawn states are the fixture's signed transactions", () => {
@@ -105,7 +107,7 @@ test("amounts are written as BIP 177 base units and spoken as sats", () => {
 
 test("without JavaScript every scene is drawn both ways, with nothing to operate", () => {
   const markup = renderToStaticMarkup(React.createElement(StaticScenes, { scenes }));
-  assert.equal(count(markup, /<h3>/g), 3);
+  assert.equal(count(markup, /<h2>/g), 3);
   assert.equal(count(markup, /<figcaption>What happened<\/figcaption>/g), 3);
   assert.equal(count(markup, /<figcaption>What the chain records<\/figcaption>/g), 3);
   assert.doesNotMatch(markup, /<button|data-slot/);
@@ -131,12 +133,11 @@ test("the demo's colours do not depend on the theme the site sets by script", ()
   for (const token of tokens) assert.doesNotMatch(token, /--ifm-color|--ifm-background/, token);
 });
 
-test("the hero's first action is a fragment link to the demo that works without JavaScript", () => {
+test("the hero's first action is a link to the demo that works without JavaScript", () => {
   const hero = read("src/components/HeaderContent/index.tsx");
-  const link = hero.match(/<a\s+href={`#\${DEMO_ID}`}[^>]*>\s*Try a Payjoin\s*<\/a>/);
-  assert.ok(link, "Try a Payjoin is not a fragment link to the demo");
+  const link = hero.match(/<a\s+href={DEMO_PATH}[^>]*>\s*Try a Payjoin\s*<\/a>/);
+  assert.ok(link, "Try a Payjoin is not a link to the demo");
   assert.match(link[0], /pj-btn/);
   assert.match(hero, /<a href="\/integrate"[^>]*>\s*Integrate with your AI\s*<\/a>/);
   assert.ok(hero.indexOf("Try a Payjoin") < hero.indexOf("Integrate with your AI"));
-  assert.match(read("src/components/SiteDemo/index.tsx"), /id={DEMO_ID}/);
 });

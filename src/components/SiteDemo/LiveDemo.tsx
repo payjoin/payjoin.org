@@ -50,7 +50,7 @@ function useRolled(target: Record<string, number>): Record<string, number> {
   return shown;
 }
 
-export default function LiveDemo({ openRequest, handoff }: { openRequest: number; handoff: Handoff }) {
+export default function LiveDemo({ handoff }: { handoff: Handoff }) {
   const [index, setIndex] = useState(0);
   const scene = scenes[index];
   const amounts = useRolled(scene.amounts);
@@ -62,14 +62,6 @@ export default function LiveDemo({ openRequest, handoff }: { openRequest: number
   const moveFocus = useRef(false);
   const press = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const justDragged = useRef(false);
-
-  const opened = useRef(openRequest);
-
-  useEffect(() => {
-    if (openRequest === opened.current) return;
-    opened.current = openRequest;
-    setIndex(0);
-  }, [openRequest]);
 
   useLayoutEffect(() => {
     const board = boardRef.current;

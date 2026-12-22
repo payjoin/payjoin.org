@@ -15,10 +15,6 @@ import { Board, Drawing, OfferFace, offerClass, offerLabel, StaticScenes } from 
 import { scenes } from "./story";
 import styles from "./styles.module.css";
 
-export const DEMO_ID = "try-a-payjoin";
-/** Dispatched on window to load the demo and put it back on its first scene. */
-export const OPEN_DEMO_EVENT = "payjoin:open-demo";
-
 const LiveDemo = lazy(() => import(/* webpackChunkName: "site-demo" */ "./LiveDemo"));
 
 /**
@@ -94,25 +90,10 @@ class DemoErrorBoundary extends Component<{ children: ReactNode }, { failed: boo
 
 export default function SiteDemo() {
   const sectionRef = useRef<HTMLElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
-  const [openRequest, setOpenRequest] = useState(0);
   const handoff = useRef<Handoff>({ add: false, byKeyboard: false, focus: false }).current;
   // A transition keeps the still scene, and its button, in place until the live demo is ready.
   const load = useCallback(() => startTransition(() => setShouldLoad(true)), []);
-
-  useEffect(() => {
-    const open = () => {
-      handoff.add = false;
-      load();
-      setOpenRequest((count) => count + 1);
-      // The reader asked to go to the demo, so reading continues from its heading.
-      headingRef.current?.focus({ preventScroll: true });
-    };
-    if (window.location.hash === `#${DEMO_ID}`) open();
-    window.addEventListener(OPEN_DEMO_EVENT, open);
-    return () => window.removeEventListener(OPEN_DEMO_EVENT, open);
-  }, [handoff, load]);
 
   // The demo's code is fetched when the section is about to scroll into view, not with the page.
   useEffect(() => {
@@ -135,16 +116,16 @@ export default function SiteDemo() {
   return (
     <section
       ref={sectionRef}
-      id={DEMO_ID}
+      id="try-a-payjoin"
       className={styles.section}
       aria-labelledby="site-demo-title"
       onFocusCapture={load}
       onPointerEnter={load}
     >
       <div className={styles.inner}>
-        <h2 id="site-demo-title" ref={headingRef} tabIndex={-1} className={`pj-title ${styles.title}`}>
+        <h1 id="site-demo-title" className={`pj-title ${styles.title}`}>
           Try a Payjoin
-        </h2>
+        </h1>
         <noscript>
           <style>{`.${styles.live}{display:none}`}</style>
           <StaticScenes scenes={scenes} />
@@ -153,7 +134,7 @@ export default function SiteDemo() {
           <DemoErrorBoundary>
             <Suspense fallback={<StillDemo />}>
               {shouldLoad ? (
-                <LiveDemo openRequest={openRequest} handoff={handoff} />
+                <LiveDemo handoff={handoff} />
               ) : (
                 <StillDemo handoff={handoff} onTouch={load} />
               )}

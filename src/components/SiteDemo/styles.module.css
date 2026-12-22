@@ -1,5 +1,5 @@
 /*
- * Homepage demo. Everything an aesthetic would change is a token on .section; the rules below
+ * The demo. Everything an aesthetic would change is a token on .section; the rules below
  * read only tokens.
  */
 .section {
@@ -35,15 +35,13 @@
   --pjd-land: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   width: 100%;
-  padding: 0 0 var(--pj-section);
+  padding: 4rem 0 3rem;
   box-sizing: border-box;
   /* The drawing under the glass is enlarged, and may reach past the edge of a phone's screen. */
   overflow-x: clip;
   background: var(--pjd-bg);
   color: var(--pjd-text);
   text-align: left;
-  /* Clears the fixed navbar when the hero's link scrolls here. */
-  scroll-margin-top: var(--ifm-navbar-height);
 }
 
 .inner {
@@ -52,16 +50,6 @@
 
 .title {
   margin-bottom: 1.5rem;
-}
-
-/* The hero's button sends focus here. A ring shows only to someone moving by keyboard. */
-.title:focus:not(:focus-visible) {
-  outline: none;
-}
-
-.title:focus-visible {
-  outline: 3px solid var(--pjd-text);
-  outline-offset: 6px;
 }
 
 /* Alternatives stacked in one grid cell: the cell is as tall as the tallest. */
@@ -471,7 +459,7 @@
 }
 
 /* Without JavaScript: every scene, drawn as it happened and as the chain records it. */
-.static h3 {
+.static h2 {
   margin: 2.5rem 0 1rem;
   font-size: 1.25rem;
 }

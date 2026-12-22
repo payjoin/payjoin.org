@@ -6,8 +6,7 @@
 //   npm run check:site-demo-browser
 //   npm run check:site-demo-budget
 //
-// Sizes are of our own JavaScript and CSS. The Figma iframe the demo replaced loaded from
-// another origin and is not counted on either side.
+// Sizes are of our own JavaScript and CSS.
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -18,9 +17,9 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const baseDir = resolve(process.env.SITE_DEMO_BASE_BUILD_DIR || join(root, "build-base"));
 const buildDir = resolve(process.env.SITE_DEMO_BUILD_DIR || join(root, "build"));
 /**
- * Gzipped bytes the first load may grow by. The page carries the first scene, the three scenes
- * drawn for readers without JavaScript and the demo's styles; what makes it move stays in the
- * lazy chunk. About 1 kB of the allowance is webpack renumbering modules in the shared bundle.
+ * Gzipped bytes the homepage's first load may grow by. The demo has its own page, so the homepage
+ * carries none of it. About 1 kB of the allowance is webpack renumbering modules in the shared
+ * bundle.
  */
 const EAGER_GZIP_BUDGET = 8_000;
 const LAZY_GZIP_BUDGET = 12_000;

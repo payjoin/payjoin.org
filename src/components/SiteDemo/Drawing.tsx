@@ -323,9 +323,9 @@ export function StaticScenes({ scenes }: { scenes: Scene[] }) {
         const still = { ...scene, inputSlot: undefined, outputSlot: undefined };
         return (
           <div key={scene.step}>
-            <h3>
+            <h2>
               {scene.step}. <Spoken text={scene.title} />
-            </h3>
+            </h2>
             <div className={styles.pair}>
               <figure>
                 <figcaption>What happened</figcaption>
