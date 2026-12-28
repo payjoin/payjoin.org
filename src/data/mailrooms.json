@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "mailrooms": [
+    {
+      "url": "https://pj.bobspacebkk.com",
+      "operator": "BOB Space",
+      "location": "Thailand"
+    },
+    {
+      "url": "https://pj.pow.plan-b.foundation",
+      "operator": "Plan ₿ Foundation",
+      "location": "Switzerland"
+    },
+    {
+      "url": "https://payjoin.lab.vinteum.org",
+      "operator": "Vinteum",
+      "location": "Brazil"
+    },
+    {
+      "url": "https://pj.cakewallet.com",
+      "operator": "Cake Labs",
+      "location": "United States"
+    },
+    {
+      "url": "https://payjoin.achow101.com",
+      "operator": "Ava Chow",
+      "location": "United States"
+    }
+  ]
+}
