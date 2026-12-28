@@ -15,6 +15,11 @@
       "url": "https://payjoin.lab.vinteum.org",
       "operator": "Vinteum",
       "location": "Brazil"
+    },
+    {
+      "url": "https://pj.cakewallet.com",
+      "operator": "Cake Labs",
+      "location": "United States"
     }
   ]
 }
