@@ -20,6 +20,11 @@
       "url": "https://pj.cakewallet.com",
       "operator": "Cake Labs",
       "location": "United States"
+    },
+    {
+      "url": "https://payjoin.achow101.com",
+      "operator": "Ava Chow",
+      "location": "United States"
     }
   ]
 }
