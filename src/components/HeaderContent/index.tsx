@@ -87,6 +87,10 @@ export default function HeaderContent() {
           badge="Plugin"
         />
         <WalletLogo href="https://cakewallet.com" src="/img/cakewallet.svg" alt="Cake Wallet logo" />
+        <a href="https://www.coconut.onl" className={`${styles.coconut} no-underline hover:no-underline`}>
+          <img className={styles.coconutMark} src="/img/coconut.svg" alt="" aria-hidden="true" />
+          Coconut
+        </a>
         <WalletLogo href="https://wallet.bullbitcoin.com" src="/img/bullbitcoin.png" alt="BULL wallet logo" />
         <a href="https://am-i.exposed" className={`${styles.wordmark} no-underline hover:no-underline`}>
           am-i.<span className={styles.exposed}>exposed</span>

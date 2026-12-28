@@ -36,6 +36,25 @@
   @apply text-white;
 }
 
+/* Coconut's logo is its mark beside styled text on its own site (coconut.onl), so it is set here the same way. */
+.coconut {
+  @apply flex items-center text-white text-3xl;
+  gap: 0.5rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.coconut:hover {
+  @apply text-white;
+}
+
+.coconutMark {
+  height: 2.25rem;
+  width: 2.25rem;
+}
+
 .exposed {
   color: #f7931a;
 }
