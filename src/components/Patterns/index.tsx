@@ -3,7 +3,7 @@ import type { Engine, Kind } from "./engine";
 import styles from "./styles.module.css";
 
 /**
- * A field of line patterns behind a section. The server renders it as a still image
+ * A field of line patterns behind a section. The server renders it as a glow in CSS
  * (styles.module.css), which is all a visitor without JavaScript or WebGL2, or with reduced
  * motion, ever sees. The code that moves it loads on the visitor's first pointer move or scroll,
  * since nothing moves before then anyway.
@@ -21,7 +21,6 @@ export function PatternField({ kind, className = "" }: { kind: Kind; className?:
 declare global {
   interface Window {
     __patterns?: Engine;
-    __patternStills?: Partial<Record<Kind, string>>;
   }
 }
 
@@ -33,15 +32,6 @@ export function usePatterns() {
   useEffect(() => {
     const query = new URLSearchParams(window.location.search).get("patterns");
     const load = () => import(/* webpackChunkName: "site-patterns" */ "./engine");
-    if (query === "stills") {
-      // For scripts/render-pattern-stills.mjs.
-      load().then((m) => {
-        window.__patternStills = m.renderStills({
-          rosette: [1440, 900],
-        });
-      });
-      return;
-    }
     if (query === "measure") {
       // For seizure-safety measurement: the caller steps every field on its own clock.
       load().then((m) => {
@@ -69,7 +59,7 @@ export function usePatterns() {
           engine = m.start(document, { travel: document.hidden ? 0 : travel, at });
         })
         .catch(() => {
-          // The still images stay.
+          // The glow stays.
           detach();
         });
     };

@@ -1,7 +1,7 @@
 /*
- * Each field shows a still image of its pattern until the moving canvas has drawn its first
- * frame over it. The images are rendered from the same shader by
- * scripts/render-pattern-stills.mjs; each ground colour matches its section's background.
+ * Each field shows a glow in its pattern's colours until the canvas has drawn its first frame
+ * over it, and keeps it where the canvas cannot draw. Each ground colour matches its section's
+ * background.
  */
 .field {
   position: absolute;
@@ -9,9 +9,6 @@
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
 }
 
 .field canvas {
@@ -34,7 +31,34 @@
   }
 }
 
+/*
+ * One glow per rosette, centred where the engine first draws it (SEP.apart in engine.ts either side of
+ * the middle). At their brightest they are about as light as the lines, and the stops follow a
+ * bell curve so that no edge shows.
+ */
 .rosette {
   background-color: #260a18;
-  background-image: url("/img/patterns/rosette.webp");
+  background-image:
+    radial-gradient(
+      circle max(56vw, 70vh) at 33% 50%,
+      rgb(247 83 148 / 17%) 0%,
+      rgb(247 83 148 / 15.8%) 15%,
+      rgb(247 83 148 / 12.8%) 30%,
+      rgb(247 83 148 / 9%) 45%,
+      rgb(247 83 148 / 5.4%) 60%,
+      rgb(247 83 148 / 2.7%) 75%,
+      rgb(247 83 148 / 1%) 88%,
+      rgb(247 83 148 / 0%) 100%
+    ),
+    radial-gradient(
+      circle max(56vw, 70vh) at 67% 50%,
+      rgb(255 111 168 / 14%) 0%,
+      rgb(255 111 168 / 13%) 15%,
+      rgb(255 111 168 / 10.5%) 30%,
+      rgb(255 111 168 / 7.4%) 45%,
+      rgb(255 111 168 / 4.5%) 60%,
+      rgb(255 111 168 / 2.2%) 75%,
+      rgb(255 111 168 / 0.8%) 88%,
+      rgb(255 111 168 / 0%) 100%
+    );
 }
