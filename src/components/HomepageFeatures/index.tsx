@@ -1,10 +1,11 @@
-import Heading from "@theme/Heading";
+import styles from "./styles.module.css";
 
 type FeatureItem = {
   audience: string;
   title: string;
   description: JSX.Element;
   link: string;
+  linkText?: string;
 };
 
 const FeatureList: FeatureItem[] = [
@@ -28,7 +29,8 @@ const FeatureList: FeatureItem[] = [
         the send and receive flow they know, and get Payjoin whenever the other wallet supports it.
       </>
     ),
-    link: "https://payjoindevkit.org"
+    link: "/integrate",
+    linkText: "Get the prompt for your coding agent"
   },
   {
     audience: "For everyone",
@@ -44,32 +46,33 @@ const FeatureList: FeatureItem[] = [
   },
 ];
 
-function Feature({ audience, title, description, link }: FeatureItem) {
+function Feature({ audience, title, description, link, linkText = "Learn More" }: FeatureItem) {
   return (
-    <div className="pj-squircle bg-secondary rounded-lg p-4 w-72 flex flex-col justify-between items-start">
-      <div className="text-left text-xl">
-        <p className="text-sm font-semibold text-primary mb-2">{audience}</p>
-        <Heading as="h3">{title}</Heading>
+    <li className={styles.reason}>
+      <p className={styles.audience}>{audience}</p>
+      <h3 className={`pj-subtitle ${styles.title}`}>{title}</h3>
+      <div className={styles.text}>
         <p>{description}</p>
+        <a href={link} className="pj-more">
+          {linkText}
+        </a>
       </div>
-      <a href={link}>Learn More</a>
-    </div>
+    </li>
   );
 }
 
 export default function WhyPayjoin(): JSX.Element {
   return (
-    <div id="whypayjoin" className="bg-tertiary w-full">
-      <section className="my-20 flex flex-col items-center gap-24">
-        <h2 className="text-6xl">Why Payjoin?</h2>
-        <div>
-          <div className="flex flex-col md:flex-row gap-12 justify-between">
-            {FeatureList.map((props, idx) => (
-              <Feature key={idx} {...props} />
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
+    <section id="whypayjoin" className={`pj-grid ${styles.section}`} aria-labelledby="why-title">
+      <h2 id="why-title" className={`pj-title ${styles.heading}`}>
+        Why Payjoin?
+      </h2>
+      {/* Safari drops the list role from lists without markers. */}
+      <ol role="list" className={styles.list}>
+        {FeatureList.map((props) => (
+          <Feature key={props.title} {...props} />
+        ))}
+      </ol>
+    </section>
   );
 }

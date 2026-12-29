@@ -1,0 +1,56 @@
+.page {
+  padding: 4rem 1rem 5rem;
+}
+
+.column {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.lede {
+  margin-top: 1.75rem;
+  color: var(--pj-ink-2);
+  font-size: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 2rem 0 1rem;
+}
+
+.status {
+  margin: 0;
+  color: var(--ifm-color-primary-lightest);
+}
+
+/* Long lines wrap so the prompt reads without sideways scrolling; it scrolls down instead. */
+.prompt {
+  max-height: 28rem;
+  overflow: auto;
+  margin: 0;
+  padding: 1.25rem;
+  color: #fff;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.more {
+  margin-top: 1.5rem;
+}
+
+@media screen and (max-width: 640px) {
+  .page {
+    padding-top: 2.5rem;
+  }
+
+  .prompt {
+    max-height: 24rem;
+    padding: 1rem;
+    font-size: 0.8125rem;
+  }
+}

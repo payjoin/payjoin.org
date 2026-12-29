@@ -1,4 +1,4 @@
-// Drives the built homepage demo in headless Chromium: every scene at a phone and a desktop
+// Drives the built demo page in headless Chromium: every scene at a phone and a desktop
 // width, the loupe by mouse, touch and keyboard, reduced motion, and the page without JavaScript.
 // The build is served to the browser by request interception, so nothing listens on a port.
 //
@@ -19,6 +19,7 @@ const buildDir = resolve(process.env.SITE_DEMO_BUILD_DIR || join(root, "build"))
 const shotDir = resolve(process.env.SITE_DEMO_SCREENSHOT_DIR || join(buildDir, "site-demo-check"));
 const initialOnly = process.env.SITE_DEMO_INITIAL_ONLY === "1";
 const origin = "http://payjoin.test";
+const demoPath = "/try-a-payjoin";
 const widths = [320, 375, 390, 430, 1280];
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
@@ -127,6 +128,8 @@ async function openPage(width, { reducedMotion = false, script = true, touch = f
     }
     let pathname = decodeURIComponent(url.pathname);
     if (pathname.endsWith("/")) pathname += "index.html";
+    // A page is a folder with an index.html; its address has no trailing slash.
+    if (!extname(pathname)) pathname += "/index.html";
     const file = resolve(buildDir, normalize(pathname).replace(/^[/\\]+/, ""));
     if (!file.startsWith(buildDir + "/") || !existsSync(file)) {
       page.requests.push({ url: request.url, status: 404 });
@@ -172,8 +175,10 @@ async function waitFor(page, expression, what) {
 }
 
 async function load(page, path = "/") {
+  // A page does not finish loading while the demo's chunk is held back.
+  const ready = page.demoArrives ? `document.readyState !== "loading"` : `document.readyState === "complete"`;
   await page.cdp("Page.navigate", { url: origin + path });
-  await waitFor(page, `document.readyState === "complete"`, "page load");
+  await waitFor(page, `location.origin === "${origin}" && ${ready}`, "page load");
   await sleep(400);
 }
 
@@ -329,7 +334,7 @@ async function checkWidth(width) {
   assert.deepEqual(
     initialRequests.filter((request) => /site-demo/.test(request.url)),
     [],
-    "the demo's code was requested before the section was near the viewport",
+    "the homepage requested the demo's code",
   );
   const result = { initialRequests };
   report.widths[width] = result;
@@ -337,8 +342,21 @@ async function checkWidth(width) {
   if (initialOnly) return;
   assert.deepEqual(page.external, [], "the homepage requested another origin");
 
+  assert.equal(
+    await evaluate(page, "document.documentElement.scrollWidth - document.documentElement.clientWidth"),
+    0,
+    "the homepage scrolls sideways",
+  );
+
   // Before the demo's code arrives the first scene is already drawn, and nothing moves when it does.
+  let arrive;
+  page.demoArrives = new Promise((done) => (arrive = done));
+  await load(page, demoPath);
+  await waitFor(page, `location.pathname === "${demoPath}" && ${SECTION}`, "the still demo");
+  await sleep(400);
+  assert.equal(await evaluate(page, `Boolean(${LOUPE})`), false, "the live demo arrived early");
   const stillHeight = (await read(page)).height;
+  arrive();
   await bringDemoIntoView(page);
   let now = await read(page);
   assert.equal(now.height, stillHeight, "the section changed height when the live demo loaded");
@@ -463,7 +481,7 @@ async function checkWidth(width) {
 
 async function checkTouch() {
   const page = await openPage(375, { touch: true });
-  await load(page);
+  await load(page, demoPath);
   await bringDemoIntoView(page);
   const item = await centre(page, ITEM);
   await touch(page, "touchStart", item);
@@ -493,7 +511,7 @@ async function checkTouch() {
 
 async function checkReducedMotion() {
   const page = await openPage(1280, { reducedMotion: true });
-  await load(page);
+  await load(page, demoPath);
   await bringDemoIntoView(page);
   await evaluate(page, `${ITEM}.click()`);
   // No landing and no rolling: one frame later the new amounts are final and nothing animates.
@@ -514,39 +532,23 @@ async function checkReducedMotion() {
   await page.cdp("Page.close");
 }
 
-/** The hero's button takes the reader to the demo, loads it, and starts it over. */
+/** The hero's button leads to the demo, and so does the fragment the demo had on the homepage. */
 async function checkHeroLink() {
   const page = await openPage(1280);
   await load(page);
   const link = `[...document.querySelectorAll("a")].find((a) => a.textContent.trim() === "Try a Payjoin")`;
-  assert.equal(await evaluate(page, `${link}.getAttribute("href")`), "#try-a-payjoin");
-  assert.deepEqual(page.requests.filter((request) => /site-demo/.test(request.url)), []);
-  await shoot(page, "hero", `${link}.closest("div").parentElement.parentElement`);
+  await shoot(page, "hero", `${link}.closest("section")`);
   await click(page, await centre(page, link));
+  await waitFor(page, `location.pathname === "${demoPath}" && ${SECTION}`, "the demo's page");
   await waitFor(page, LOUPE, "the live demo after the hero link");
-  await waitFor(page, `${SECTION}.getBoundingClientRect().top < 120`, "the scroll to the demo");
-  const arrived = await evaluate(
-    page,
-    `({ hash: location.hash, focus: document.activeElement.id, top: Math.round(${SECTION}.getBoundingClientRect().top) })`,
-  );
-  assert.deepEqual({ hash: arrived.hash, focus: arrived.focus }, { hash: "#try-a-payjoin", focus: "site-demo-title" });
-  assert.ok(arrived.top >= 0, "the demo's heading is under the navbar");
-  // Used again after the demo has moved on, the link puts it back on its first scene.
-  await evaluate(page, `${ITEM}.click()`);
-  await sleep(900);
-  assert.equal((await read(page)).amounts.length, 5);
-  await evaluate(page, `${link}.click()`);
-  await sleep(900);
-  assert.equal((await read(page)).amounts.length, 4, "the hero link did not start the demo over");
   noErrors(page, "the hero link run");
   await page.cdp("Page.close");
 
-  // Arriving with the fragment already in the address does the same.
-  const direct = await openPage(1280);
-  await load(direct, "/#try-a-payjoin");
-  await waitFor(direct, LOUPE, "the live demo on a fragment URL");
-  assert.equal(await evaluate(direct, `document.activeElement.id`), "site-demo-title");
-  await direct.cdp("Page.close");
+  const old = await openPage(1280);
+  await load(old, "/#try-a-payjoin");
+  await waitFor(old, `location.pathname === "${demoPath}" && ${SECTION}`, "the demo's page from its old address");
+  await waitFor(old, LOUPE, "the live demo from its old address");
+  await old.cdp("Page.close");
 }
 
 /** What the visitor does to the still scene while the demo's code is loading is not lost. */
@@ -555,7 +557,7 @@ async function checkSlowLoad() {
     const page = await openPage(1280);
     let arrive;
     page.demoArrives = new Promise((done) => (arrive = done));
-    await load(page);
+    await load(page, demoPath);
     await evaluate(page, `${SECTION}.scrollIntoView({ block: "start", behavior: "instant" })`);
     await evaluate(page, `${ITEM}.focus()`);
     if (pressed) await press(page, "Enter");
@@ -580,7 +582,7 @@ async function checkSlowLoad() {
 
 async function checkWithoutScript(width) {
   const page = await openPage(width, { script: false });
-  await load(page);
+  await load(page, demoPath);
   // Script is off in the page, so the debugger reads the DOM in an isolated world.
   const { frameTree } = await page.cdp("Page.getFrameTree");
   const { executionContextId } = await page.cdp("Page.createIsolatedWorld", { frameId: frameTree.frame.id });
@@ -592,7 +594,7 @@ async function checkWithoutScript(width) {
       const shown = (element) => element.getClientRects().length > 0;
       const box = section.getBoundingClientRect();
       return {
-        headings: [...section.querySelectorAll("h3")].filter(shown).map((h) => h.textContent),
+        headings: [...section.querySelectorAll("h2")].filter(shown).map((h) => h.textContent),
         drawings: [...section.querySelectorAll('[class*="tx_"]')].filter(shown).length,
         buttons: [...section.querySelectorAll("button")].filter(shown).length,
         records: [...section.querySelectorAll('[class*="record"] [data-coin] b')].map((b) => b.textContent),

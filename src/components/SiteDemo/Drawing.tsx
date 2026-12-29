@@ -214,45 +214,47 @@ export function Board({ scenes, scene, children, wallet, loupe, boardRef }: Boar
         ))}
         current={<Claim scene={scene} />}
       />
-      <div className={styles.board} ref={boardRef}>
-        <div className={styles.txwrap} data-txwrap>
-          {/* The last scene has every box, so it holds the height the drawing will grow to. */}
-          <Drawing scene={tallest} view="named" className={styles.ghost} hidden />
-          {children}
-        </div>
-        <div className={styles.side}>
-          <div className={styles.tray}>
-            <p className={styles.head}>Your wallet</p>
-            {wallet}
+      <div className={styles.panel}>
+        <div className={styles.board} ref={boardRef}>
+          <div className={styles.txwrap} data-txwrap>
+            {/* The last scene has every box, so it holds the height the drawing will grow to. */}
+            <Drawing scene={tallest} view="named" className={styles.ghost} hidden />
+            {children}
           </div>
-          <div className={styles.stand}>
-            <p className={styles.head}>Analyst's loupe</p>
-            <div className={styles.socket} data-socket>
-              {!loupe && (
-                <span className={styles.resting}>
-                  <LoupeArt />
-                </span>
-              )}
+          <div className={styles.side}>
+            <div className={styles.tray}>
+              <p className={styles.head}>Your wallet</p>
+              {wallet}
             </div>
-            <p className={styles.hint}>Hold it over the transaction to see what the chain records.</p>
+            <div className={styles.stand}>
+              <p className={styles.head}>Analyst's loupe</p>
+              <div className={styles.socket} data-socket>
+                {!loupe && (
+                  <span className={styles.resting}>
+                    <LoupeArt />
+                  </span>
+                )}
+              </div>
+              <p className={styles.hint}>Hold it over the transaction to see what the chain records.</p>
+            </div>
           </div>
+          {loupe}
         </div>
-        {loupe}
+        <Reserved
+          className={styles.reading}
+          options={scenes.map((each) => (
+            <Reading runs={each.reading} />
+          ))}
+          current={<Reading runs={scene.reading} />}
+          live
+        />
+        <Reserved
+          className={styles.aside}
+          options={scenes.map((each) => each.aside)}
+          current={scene.aside}
+        />
+        <p className={styles.caveat}>{CAVEAT}</p>
       </div>
-      <Reserved
-        className={styles.reading}
-        options={scenes.map((each) => (
-          <Reading runs={each.reading} />
-        ))}
-        current={<Reading runs={scene.reading} />}
-        live
-      />
-      <Reserved
-        className={styles.aside}
-        options={scenes.map((each) => each.aside)}
-        current={scene.aside}
-      />
-      <p className={styles.caveat}>{CAVEAT}</p>
     </>
   );
 }
@@ -321,9 +323,9 @@ export function StaticScenes({ scenes }: { scenes: Scene[] }) {
         const still = { ...scene, inputSlot: undefined, outputSlot: undefined };
         return (
           <div key={scene.step}>
-            <h3>
+            <h2>
               {scene.step}. <Spoken text={scene.title} />
-            </h3>
+            </h2>
             <div className={styles.pair}>
               <figure>
                 <figcaption>What happened</figcaption>

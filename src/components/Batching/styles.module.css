@@ -1,0 +1,263 @@
+.section {
+  align-items: center;
+  padding-block: 7rem var(--pj-section);
+}
+
+.heading {
+  grid-column: 1 / 3;
+}
+
+.intro {
+  grid-column: 3 / -1;
+  max-width: 47ch;
+  margin: 0;
+  color: var(--pj-ink-2);
+  font-size: 1.1875rem;
+  text-wrap: pretty;
+}
+
+.figure {
+  grid-column: 1 / -1;
+  margin: 3rem 0 0;
+}
+
+.figure svg {
+  display: block;
+  width: 1.4375rem;
+  height: 2.375rem;
+}
+
+/* Arrows are drawn pointing up, out of the transaction. A deposit points into it. */
+.figure .deposit {
+  color: var(--pj-pink-hi);
+  transform: rotate(180deg);
+}
+
+.key {
+  display: flex;
+  gap: 1.625rem;
+  margin-bottom: 0.75rem;
+}
+
+.key span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.key svg {
+  width: 1.0625rem;
+  height: 1.4375rem;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 23% 1fr 6.5rem;
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--pj-line);
+}
+
+.label h3,
+.total {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.label span {
+  color: var(--pj-ink-2);
+}
+
+.total {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* The dashed track is the longest row's length, so what is left empty is space saved. */
+.track {
+  position: relative;
+  display: flex;
+  height: 3.875rem;
+  margin-top: 1.125rem;
+  border-radius: 0;
+  background: var(--pj-raise);
+  outline: 1px dashed var(--pj-line-2);
+  outline-offset: -1px;
+}
+
+.box {
+  position: relative;
+  display: flex;
+  flex: 0 0 calc(var(--share) * 100%);
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding-top: 0.75rem;
+  border: 1.5px solid var(--pj-ink-2);
+  border-radius: 0;
+  background: var(--pj-ground);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+/* The arrows cross the top edge of the box they go into or come out of. */
+.arrows {
+  position: absolute;
+  top: -1.25rem;
+  display: flex;
+  gap: 0.375rem;
+  padding: 0 0.3125rem;
+  background: var(--pj-ground);
+}
+
+.best {
+  padding-bottom: 3.25rem;
+}
+
+.best h3,
+.best .total,
+.result {
+  color: var(--pj-pink-hi);
+}
+
+.best .box {
+  border: 2px solid var(--pj-pink-hi);
+}
+
+/* From the end of the Payjoin to where batching ends. */
+.saved {
+  position: relative;
+  top: calc(100% + 0.375rem);
+  flex: 0 0 calc(var(--share) * 100%);
+  box-sizing: border-box;
+  height: 0.6875rem;
+  border-inline: 1px solid var(--pj-pink-hi);
+  background: linear-gradient(var(--pj-pink-hi) 0 0) center / 100% 1px no-repeat;
+  color: var(--pj-pink-hi);
+  font-size: 0.875rem;
+}
+
+.saved span {
+  position: absolute;
+  top: 0.75rem;
+  left: 50%;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.figure figcaption {
+  max-width: 44rem;
+  color: var(--pj-mute);
+  font-size: 0.875rem;
+}
+
+.result {
+  grid-column: 1 / 3;
+  margin-top: 2.5rem;
+  max-width: 20ch;
+}
+
+.more {
+  grid-column: 3 / -1;
+  justify-self: start;
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 1000px) {
+  .figure svg {
+    width: 1.125rem;
+  }
+
+  .arrows {
+    gap: 0.25rem;
+  }
+
+  .box {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-top: 5rem;
+  }
+
+  .heading,
+  .intro,
+  .result,
+  .more {
+    grid-column: 1 / -1;
+  }
+
+  .intro {
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+  }
+
+  .figure {
+    margin-top: 2rem;
+  }
+
+  .row {
+    grid-template-columns: 1fr auto;
+    gap: 0.625rem 0.25rem;
+    padding-block: 1rem;
+  }
+
+  .label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.625rem;
+  }
+
+  .label span {
+    font-size: 0.875rem;
+  }
+
+  .label h3,
+  .total {
+    font-size: 1.125rem;
+  }
+
+  .track {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    height: 3.125rem;
+    margin-top: 1rem;
+  }
+
+  .figure .arrows svg {
+    height: 1.875rem;
+  }
+
+  .arrows {
+    top: -1rem;
+  }
+
+  .best {
+    padding-bottom: 3rem;
+  }
+
+  .saved {
+    font-size: 0.75rem;
+  }
+
+  .result {
+    margin-top: 2rem;
+  }
+
+  .more {
+    margin-top: 1rem;
+  }
+}

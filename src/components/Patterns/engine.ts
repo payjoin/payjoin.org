@@ -11,7 +11,7 @@
  * Moving line patterns can provoke seizures in people with photosensitive epilepsy, so every
  * field is held inside these limits, from WCAG 2.2 SC 2.3.1 and ITU-R BT.1702-3 Annex 1:
  *  - A pattern that fills its field keeps the luminance of its lines within SOFT of the ground,
- *    half the 0.10 at which WCAG counts a change as a flash and ITU counts a pattern as
+ *    about a third of the 0.10 at which WCAG counts a change as a flash and ITU counts a pattern as
  *    harmful. At that contrast no pixel can flash however fast the lines move.
  *  - A governor caps how often lines cross any one pixel (all layers together). At this contrast
  *    it only bounds how far the lines run after the input.
@@ -23,7 +23,7 @@
 
 export type Kind = "rosette";
 
-const HEX = { ink: "#2A1520", burg: "#46192B", pink: "#F75394", bone: "#F3EAE4" };
+const HEX = { ground: "#260A18", pink: "#F75394", pinkHi: "#FF6FA8" };
 type Lin = [number, number, number];
 const s2l = (c: number) => {
   c /= 255;
@@ -33,7 +33,7 @@ const lin = (h: string): Lin => [1, 3, 5].map((i) => s2l(parseInt(h.substr(i, 2)
 const lumY = (l: Lin) => 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
 
 /** Largest luminance difference between the lines and the ground of a pattern that fills its field. */
-const SOFT = 0.05;
+const SOFT = 0.035;
 /** Line crossings per second at any pixel, all layers summed. */
 const FMAX = 10;
 /**
@@ -53,8 +53,8 @@ const DEADLINE = 4.5;
 const DPR_CAP = 2;
 
 // Ground, sender lines, receiver lines. Each ground matches the field's CSS background
-// (styles.module.css), so the canvas fading in over the still image shows no edge.
-const PALETTE: Lin[] = [lin(HEX.ink), lin(HEX.pink), lin(HEX.bone)];
+// (styles.module.css), so the canvas fading in over the glow shows no edge.
+const PALETTE: Lin[] = [lin(HEX.ground), lin(HEX.pink), lin(HEX.pinkHi)];
 
 const VS = `#version 300 es
 in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
@@ -122,7 +122,7 @@ type Field = {
   H: number;
   dpr: number;
   visible: boolean;
-  /** The field is being resized, or its WebGL context was lost: the still image shows. */
+  /** The field is being resized, or its WebGL context was lost: the glow shows. */
   resizing: boolean;
   lost: boolean;
   rate: number;
@@ -135,12 +135,13 @@ const PARAMS = 3;
 // Parameters driven by accumulated travel. The governor pulls these back when they run too far
 // ahead; the rest follow from the field's size.
 const MONO = [1, 1, 1];
-/** The state drawn for the still frame (and the first frame before any input). */
+/** The state drawn for the first frame, before any input. */
 const STILL_ACC = [1.1, -0.8, 0];
 /**
  * Each rosette centre's distance from the middle of the field, as a share of its width, when
  * apart and how much of that closes as the hero scrolls away. The ring sets overlap everywhere;
- * where the centres are close the fringes between them grow wide.
+ * where the centres are close the fringes between them grow wide. The glow in styles.module.css
+ * is centred on the same points as the rosettes when apart.
  */
 const SEP = { apart: 0.17, close: 0.12 };
 /** Share of the field's height scrolled away at which the centres are closest. */
@@ -208,9 +209,10 @@ function alphas(): [number, number] {
   return [clamp(c1), clamp(c2)];
 }
 
-function makeField(el: HTMLElement, canvas = document.createElement("canvas")): Field | null {
+function makeField(el: HTMLElement): Field | null {
   const kind = el.dataset.pattern as Kind;
   if (kind !== "rosette") return null;
+  const canvas = document.createElement("canvas");
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
   if (!gl) return null;
   const compile = (type: number, src: string) => {
@@ -248,10 +250,13 @@ function makeField(el: HTMLElement, canvas = document.createElement("canvas")): 
   };
 }
 
-/** Size the canvas to its field; on first layout, start from the still frame's state. */
+/** Size the canvas to its field; on first layout, start from the first frame's state. */
 const dprOf = () => Math.min(window.devicePixelRatio || 1, DPR_CAP);
 
-function layout(f: Field, W = f.el.clientWidth, H = f.el.clientHeight, dpr = dprOf()) {
+function layout(f: Field) {
+  const W = f.el.clientWidth;
+  const H = f.el.clientHeight;
+  const dpr = dprOf();
   if (W === f.W && H === f.H && dpr === f.dpr) return false;
   const first = f.W === 0;
   f.W = W;
@@ -300,7 +305,7 @@ export type Engine = {
 
 /**
  * Start drawing into every `[data-pattern]` element under root. Fields whose canvas cannot get
- * WebGL2 keep their still image. With `manual`, nothing runs until `step` is called. `travel` is
+ * WebGL2 keep their glow. With `manual`, nothing runs until `step` is called. `travel` is
  * input made before this code loaded, played as the first frame's travel, and `at` is when the
  * last of it was made (a performance.now() time), from which the settle deadline counts.
  */
@@ -333,7 +338,7 @@ export function start(
   let raf = 0;
   let last = 0;
 
-  // Under reduced motion the still image shows.
+  // Under reduced motion the glow shows.
   const show = () => {
     for (const f of fields) f.canvas.dataset.on = reduced.matches || f.resizing || f.lost ? "0" : "1";
   };
@@ -390,7 +395,7 @@ export function start(
     wake();
   };
   // A new size moves every line at once, outside the governor. So while a field changes size,
-  // its canvas fades back to the still image, and it is redrawn at the new size and fades in
+  // its canvas fades back to the glow, and it is redrawn at the new size and fades in
   // again once the size has held for a moment.
   let settle = 0;
   const onResize = () => {
@@ -454,7 +459,7 @@ export function start(
   // Not wake(): the deadline counts from the input itself, so travel made long before a slow load
   // finished is dropped on the first frame instead of starting motion.
   if (travel > 0 && !reduced.matches && !manual) raf = requestAnimationFrame(frame);
-  // The canvas fades in over the still image once its first frame is drawn.
+  // The canvas fades in over the glow once its first frame is drawn.
   requestAnimationFrame(show);
 
   return {
@@ -483,25 +488,4 @@ export function start(
       }
     },
   };
-}
-
-/**
- * Draw each kind once in its still state at a fixed size and return it as a WebP data URL.
- * The still images the page shows before this code loads, without JavaScript and under reduced
- * motion are made with this (scripts/render-pattern-stills.mjs).
- */
-export function renderStills(sizes: Partial<Record<Kind, [number, number]>>): Partial<Record<Kind, string>> {
-  const out: Partial<Record<Kind, string>> = {};
-  for (const kind of Object.keys(sizes) as Kind[]) {
-    const el = document.createElement("div");
-    el.dataset.pattern = kind;
-    const f = makeField(el);
-    if (!f) continue;
-    const [W, H] = sizes[kind]!;
-    layout(f, W, H, 1);
-    draw(f);
-    out[kind] = f.canvas.toDataURL("image/webp", 0.45);
-    f.gl.getExtension("WEBGL_lose_context")?.loseContext();
-  }
-  return out;
 }

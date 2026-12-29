@@ -1,65 +1,81 @@
-.logoImg {
-  height: 3rem;
+.hero {
+  position: relative;
+  display: grid;
+  min-height: max(100svh - var(--ifm-navbar-height), 41.25rem);
 }
 
-@media (max-width: 640px) {
-  .logoImg {
-    height: 2.25rem;
+.inner {
+  position: relative;
+  align-items: center;
+  padding-block: 4rem 4.5rem;
+}
+
+.copy {
+  grid-column: 3 / -1;
+}
+
+.mark {
+  display: block;
+  margin-bottom: 2.25rem;
+}
+
+.headline {
+  max-width: 13ch;
+  font-size: clamp(2.5rem, 4.7vw, 4.25rem);
+}
+
+.body {
+  max-width: 50ch;
+  margin: 1.75rem 0 0;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: 2.5rem;
+}
+
+/* The pattern behind it leaves pink text too little contrast. */
+.actions .second {
+  color: var(--pj-ink);
+}
+
+.actions .second:hover {
+  color: var(--pj-blush);
+}
+
+@media (max-width: 1180px) {
+  .copy {
+    grid-column: 2 / -1;
+    padding-left: 12vw;
   }
 }
 
-.logoText {
-  @apply text-white text-2xl font-semibold;
-  white-space: nowrap;
-}
+@media (max-width: 768px) {
+  .inner {
+    align-items: end;
+    padding-block: 8rem 2.5rem;
+  }
 
-.badge {
-  @apply text-white;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.15rem 0.45rem;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: calc(0.25rem * var(--pj-round));
-  white-space: nowrap;
-}
+  .copy {
+    grid-column: 1 / -1;
+    padding-left: 0;
+  }
 
-/* am-i.exposed's wordmark is styled text on its own site, so it is set here the same way. */
-.wordmark {
-  @apply text-white text-3xl font-semibold;
-  letter-spacing: -0.025em;
-  white-space: nowrap;
-}
+  .mark {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 1.5rem;
+  }
 
-.wordmark:hover {
-  @apply text-white;
-}
+  .body {
+    margin-top: 1.25rem;
+  }
 
-/* Coconut's logo is its mark beside styled text on its own site (coconut.onl), so it is set here the same way. */
-.coconut {
-  @apply flex items-center text-white text-3xl;
-  gap: 0.5rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.coconut:hover {
-  @apply text-white;
-}
-
-.coconutMark {
-  height: 2.25rem;
-  width: 2.25rem;
-}
-
-.exposed {
-  color: #f7931a;
-}
-
-.barLabel {
-  @apply text-white text-sm font-semibold;
-  opacity: 0.75;
+  .actions {
+    margin-top: 1.75rem;
+  }
 }

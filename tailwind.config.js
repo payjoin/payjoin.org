@@ -20,10 +20,10 @@ module.exports = {
           DEFAULT: "#f75394",
         },
         secondary: {
-          DEFAULT: "#46192b",
+          DEFAULT: "#260a18",
         },
         tertiary: {
-          DEFAULT: "#6A394C",
+          DEFAULT: "#31101f",
         },
         background: "#0f0f0f",
       },

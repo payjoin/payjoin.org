@@ -1,0 +1,8 @@
+.page {
+  background: #260a18;
+}
+
+.more {
+  margin: 0;
+  padding: 0 var(--pj-pad) 6rem;
+}

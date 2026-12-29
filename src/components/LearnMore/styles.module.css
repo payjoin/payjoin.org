@@ -1,0 +1,62 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 9.5rem var(--pj-pad) 9rem;
+  background: var(--pj-pink);
+  color: var(--pj-ground);
+  text-align: center;
+}
+
+.art {
+  --size: max(1500px, 116vw);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: var(--size);
+  max-width: none;
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  color: #e5407f;
+  pointer-events: none;
+}
+
+.title {
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+}
+
+.lede {
+  max-width: 34ch;
+  margin: 1.5rem auto 2.75rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.join {
+  margin: 2rem 0 0;
+}
+
+.join a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.join a:hover {
+  color: inherit;
+  text-decoration-thickness: 2px;
+}
+
+.join a:focus-visible {
+  outline: 2px solid var(--pj-ground);
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-block: 7rem 6.5rem;
+  }
+}

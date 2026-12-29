@@ -1,4 +1,4 @@
-# Homepage demo fixture generator
+# Payjoin demo fixture generator
 
 `src/components/SiteDemo/fixture.json` and `states.json` are generated. Do not edit them by hand.
 

@@ -1,0 +1,45 @@
+.form {
+  --pj-r: calc(1.25rem * var(--pj-round));
+  display: flex;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0.375rem;
+  border-radius: var(--pj-r);
+  background: var(--pj-ground);
+  color: var(--pj-ink);
+}
+
+.form input[type="email"] {
+  flex: 1;
+  min-width: 0;
+  height: 3.25rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: calc(0.875rem * var(--pj-round));
+  background: none;
+  color: inherit;
+  font-size: 1rem;
+}
+
+.form input::placeholder {
+  color: var(--pj-mute);
+  opacity: 1;
+}
+
+.form input:focus-visible {
+  outline: 2px solid var(--pj-pink);
+  outline-offset: -2px;
+}
+
+.form button:focus-visible {
+  outline-offset: -5px;
+  outline-color: var(--pj-ground);
+}
+
+.message {
+  margin: 0.875rem 0 0;
+  font-weight: 600;
+}

@@ -1,0 +1,151 @@
+.section {
+  padding-bottom: var(--pj-section);
+}
+
+.section figure {
+  margin: 0;
+}
+
+.section blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--pj-ink);
+  font-style: italic;
+  text-wrap: pretty;
+}
+
+.heading {
+  grid-column: 1 / 3;
+  max-width: 8ch;
+}
+
+.feature {
+  grid-column: 3 / -1;
+  padding-top: 0.375rem;
+}
+
+.section .feature blockquote {
+  max-width: 28ch;
+  font-size: clamp(1.625rem, 2.3vw, 2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+}
+
+.person {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.person img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  corner-shape: round;
+  filter: grayscale(1);
+  object-fit: cover;
+}
+
+.person b,
+.role {
+  display: block;
+}
+
+.person b {
+  font-weight: 600;
+}
+
+.role {
+  color: var(--pj-mute);
+}
+
+.rest {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-top: 6rem;
+}
+
+.quote {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-height: 22.5rem;
+  padding: 2rem 1.75rem 1.75rem;
+  background: var(--pj-raise);
+}
+
+.section .quote blockquote {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.quote .person {
+  min-height: 3.75rem;
+  margin-top: 2.5rem;
+}
+
+.quote .person img {
+  width: 40px;
+  height: 40px;
+}
+
+@media (max-width: 1180px) {
+  .heading {
+    grid-column: 1 / -1;
+    max-width: none;
+    margin-bottom: 3rem;
+  }
+
+  .feature {
+    grid-column: 1 / -1;
+  }
+
+  .rest {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 4.5rem;
+  }
+
+  .quote {
+    min-height: 17.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .rest {
+    grid-template-columns: 1fr;
+    margin-top: 2px;
+  }
+
+  .feature,
+  .quote {
+    min-height: 0;
+    padding: 1.75rem 1.5rem 1.5rem;
+    background: var(--pj-raise);
+  }
+
+  .section .feature blockquote {
+    max-width: none;
+    font-size: 1.0625rem;
+    letter-spacing: normal;
+    line-height: 1.6;
+  }
+
+  .quote .person,
+  .feature .person {
+    min-height: 0;
+    margin-top: 1.75rem;
+  }
+
+  .feature .person img {
+    width: 40px;
+    height: 40px;
+  }
+}
