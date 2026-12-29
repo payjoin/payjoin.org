@@ -19,7 +19,7 @@ export default function HeaderContent() {
               Try a Payjoin
             </a>
             <a href="/integrate" className={`pj-more ${styles.second}`}>
-              Integrate with your AI
+              Enable Payjoin now
             </a>
           </div>
         </div>

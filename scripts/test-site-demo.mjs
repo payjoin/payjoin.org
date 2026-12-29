@@ -138,6 +138,6 @@ test("the hero's first action is a link to the demo that works without JavaScrip
   const link = hero.match(/<a\s+href={DEMO_PATH}[^>]*>\s*Try a Payjoin\s*<\/a>/);
   assert.ok(link, "Try a Payjoin is not a link to the demo");
   assert.match(link[0], /pj-btn/);
-  assert.match(hero, /<a href="\/integrate"[^>]*>\s*Integrate with your AI\s*<\/a>/);
-  assert.ok(hero.indexOf("Try a Payjoin") < hero.indexOf("Integrate with your AI"));
+  assert.match(hero, /<a href="\/integrate"[^>]*>\s*Enable Payjoin now\s*<\/a>/);
+  assert.ok(hero.indexOf("Try a Payjoin") < hero.indexOf("Enable Payjoin now"));
 });
