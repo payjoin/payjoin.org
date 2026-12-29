@@ -89,7 +89,7 @@
   display: flex;
   height: 3.875rem;
   margin-top: 1.125rem;
-  border-radius: calc(0.75rem * var(--pj-round));
+  border-radius: 0;
   background: var(--pj-raise);
   outline: 1px dashed var(--pj-line-2);
   outline-offset: -1px;
@@ -104,7 +104,7 @@
   box-sizing: border-box;
   padding-top: 0.75rem;
   border: 1.5px solid var(--pj-ink-2);
-  border-radius: calc(0.75rem * var(--pj-round));
+  border-radius: 0;
   background: var(--pj-ground);
   font-size: 1.25rem;
   font-weight: 500;
