@@ -8,3 +8,7 @@ To run locally, with the Node version given by `engines` in [package.json](packa
 yarn install
 yarn start
 ```
+
+## Credits
+
+Site design by [Phoebe](https://github.com/zozophoebe).
