@@ -30,7 +30,7 @@ const FeatureList: FeatureItem[] = [
       </>
     ),
     link: "/integrate",
-    linkText: "Integrate with your AI"
+    linkText: "Get the prompt for your coding agent"
   },
   {
     audience: "For everyone",
